@@ -1,0 +1,287 @@
+{
+  "name": "eda_senal_target",
+  "started": "2026-12-07T22:43:47",
+  "status": "ok",
+  "duration_s": 36.819,
+  "git": {
+    "commit": null,
+    "branch": null,
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "muestra": "4% de filas con vencimiento cumplido, semilla 42",
+    "n_sim": 200,
+    "n_ruido": 300000,
+    "t_df": 4,
+    "universo": "limpio, DTE 7 a 60, |otm| <= 0.30, mid >= 0.10"
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "filas_universo_muestra": 3350086,
+    "figuras": [
+      "../figures/eda/senal/tgt_distribuciones.png",
+      "../figures/eda/senal/tgt_piso_ruido.png"
+    ]
+  },
+  "timings_s": {
+    "cargar": 1.698,
+    "candidatos": 3.096,
+    "piso_ruido": 14.648,
+    "perdidas": 15.784,
+    "figuras": 1.589
+  },
+  "metrics": {
+    "r2_max": [
+      {
+        "vol_supuesta": "rv_hasta_venc",
+        "dist": "normal",
+        "target": "pago/S",
+        "var_irreducible": 0.006748636777026647,
+        "var_total_obs": 0.014017345434312222,
+        "r2_max": 0.5185510117695279
+      },
+      {
+        "vol_supuesta": "rv_hasta_venc",
+        "dist": "normal",
+        "target": "(pago - mid)/S",
+        "var_irreducible": 0.006748636777026647,
+        "var_total_obs": 0.007044165068424306,
+        "r2_max": 0.04195362949718118
+      },
+      {
+        "vol_supuesta": "rv_hasta_venc",
+        "dist": "normal",
+        "target": "(pago - mid)/(S raiz T)",
+        "var_irreducible": 0.08303652261530109,
+        "var_total_obs": 0.08922141569941733,
+        "r2_max": 0.06932072345671858
+      },
+      {
+        "vol_supuesta": "rv_hasta_venc",
+        "dist": "normal",
+        "target": "pago/mid",
+        "var_irreducible": 7.554471600289563,
+        "var_total_obs": 6.095487791759706,
+        "r2_max": -0.23935472572059124
+      },
+      {
+        "vol_supuesta": "rv_hasta_venc",
+        "dist": "normal",
+        "target": "log(rv/iv)",
+        "var_irreducible": 0.03267416490469861,
+        "var_total_obs": 0.20612850680104458,
+        "r2_max": 0.8414864328482439
+      },
+      {
+        "vol_supuesta": "rv_hasta_venc",
+        "dist": "t4",
+        "target": "pago/S",
+        "var_irreducible": 0.010854433932044254,
+        "var_total_obs": 0.014017345434312222,
+        "r2_max": 0.2256426879889587
+      },
+      {
+        "vol_supuesta": "rv_hasta_venc",
+        "dist": "t4",
+        "target": "(pago - mid)/S",
+        "var_irreducible": 0.010854433932044254,
+        "var_total_obs": 0.007044165068424306,
+        "r2_max": -0.5409113538096375
+      },
+      {
+        "vol_supuesta": "rv_hasta_venc",
+        "dist": "t4",
+        "target": "(pago - mid)/(S raiz T)",
+        "var_irreducible": 0.13043951409569118,
+        "var_total_obs": 0.08922141569941733,
+        "r2_max": -0.4619753909211175
+      },
+      {
+        "vol_supuesta": "rv_hasta_venc",
+        "dist": "t4",
+        "target": "pago/mid",
+        "var_irreducible": 31.83551555401406,
+        "var_total_obs": 6.095487791759706,
+        "r2_max": -4.22280031420151
+      },
+      {
+        "vol_supuesta": "rv_hasta_venc",
+        "dist": "t4",
+        "target": "log(rv/iv)",
+        "var_irreducible": 0.07826454004496056,
+        "var_total_obs": 0.20612850680104458,
+        "r2_max": 0.6203119051335215
+      },
+      {
+        "vol_supuesta": "iv_mid",
+        "dist": "normal",
+        "target": "pago/S",
+        "var_irreducible": 0.009259797879340512,
+        "var_total_obs": 0.013711155662793696,
+        "r2_max": 0.3246522680456685
+      },
+      {
+        "vol_supuesta": "iv_mid",
+        "dist": "normal",
+        "target": "(pago - mid)/S",
+        "var_irreducible": 0.009259797879340512,
+        "var_total_obs": 0.007099588037822888,
+        "r2_max": -0.3042725620147475
+      },
+      {
+        "vol_supuesta": "iv_mid",
+        "dist": "normal",
+        "target": "(pago - mid)/(S raiz T)",
+        "var_irreducible": 0.12306005771814114,
+        "var_total_obs": 0.08851299945434085,
+        "r2_max": -0.39030490975081333
+      },
+      {
+        "vol_supuesta": "iv_mid",
+        "dist": "normal",
+        "target": "pago/mid",
+        "var_irreducible": 5.2810345027508925,
+        "var_total_obs": 6.420971744968113,
+        "r2_max": 0.17753344625921275
+      },
+      {
+        "vol_supuesta": "iv_mid",
+        "dist": "normal",
+        "target": "log(rv/iv)",
+        "var_irreducible": 0.03252588411697945,
+        "var_total_obs": 0.20612850680104458,
+        "r2_max": 0.8422057937460661
+      },
+      {
+        "vol_supuesta": "iv_mid",
+        "dist": "t4",
+        "target": "pago/S",
+        "var_irreducible": 0.014181628264212971,
+        "var_total_obs": 0.013711155662793696,
+        "r2_max": -0.03431312523830066
+      },
+      {
+        "vol_supuesta": "iv_mid",
+        "dist": "t4",
+        "target": "(pago - mid)/S",
+        "var_irreducible": 0.014181628264212971,
+        "var_total_obs": 0.007099588037822888,
+        "r2_max": -0.9975283338498913
+      },
+      {
+        "vol_supuesta": "iv_mid",
+        "dist": "t4",
+        "target": "(pago - mid)/(S raiz T)",
+        "var_irreducible": 0.17824697950978466,
+        "var_total_obs": 0.08851299945434085,
+        "r2_max": -1.013794364767096
+      },
+      {
+        "vol_supuesta": "iv_mid",
+        "dist": "t4",
+        "target": "pago/mid",
+        "var_irreducible": 28.503503586459125,
+        "var_total_obs": 6.420971744968113,
+        "r2_max": -3.4391261507724753
+      },
+      {
+        "vol_supuesta": "iv_mid",
+        "dist": "t4",
+        "target": "log(rv/iv)",
+        "var_irreducible": 0.07887722693715846,
+        "var_total_obs": 0.20612850680104458,
+        "r2_max": 0.617339551131126
+      }
+    ],
+    "r2_empirico": [
+      {
+        "predictor": "mercado (medio)",
+        "r2_pago_S": 0.47953553082463474,
+        "r2_residuo_mercado": -0.0013232613776026358,
+        "n": 2794981
+      },
+      {
+        "predictor": "BS con HV",
+        "r2_pago_S": 0.4689566543765793,
+        "r2_residuo_mercado": -0.021675995702505224,
+        "n": 2794981
+      },
+      {
+        "predictor": "BS con IV anterior",
+        "r2_pago_S": 0.4789975247754954,
+        "r2_residuo_mercado": -0.002358332940928909,
+        "n": 2794981
+      },
+      {
+        "predictor": "oraculo BS con vol realizada (mira el futuro)",
+        "r2_pago_S": 0.5023755554852432,
+        "r2_residuo_mercado": 0.0426187353149694,
+        "n": 2794981
+      }
+    ],
+    "perdidas": [
+      {
+        "perdida": "squared_error",
+        "ecm_x1e4": 73.03988611155798,
+        "skill_vs_bs_hv": 0.011300829258519607,
+        "skill_vs_mercado": 0.003328396512268905,
+        "sesgo_suma_pred_sobre_pago": 0.995880176327539,
+        "mae_pct_spot": 5.2660282595892465,
+        "n_train": 800000,
+        "n_test": 1377701
+      },
+      {
+        "perdida": "poisson",
+        "ecm_x1e4": 73.07720702861701,
+        "skill_vs_bs_hv": 0.01079563734610045,
+        "skill_vs_mercado": 0.002819130955747595,
+        "sesgo_suma_pred_sobre_pago": 0.9962174780524514,
+        "mae_pct_spot": 5.256317072139456,
+        "n_train": 800000,
+        "n_test": 1377701
+      },
+      {
+        "perdida": "absolute_error",
+        "ecm_x1e4": 78.44470333753925,
+        "skill_vs_bs_hv": -0.06186109080766378,
+        "skill_vs_mercado": -0.07042346891300366,
+        "sesgo_suma_pred_sobre_pago": 0.8123042460761092,
+        "mae_pct_spot": 4.8273497051508425,
+        "n_train": 800000,
+        "n_test": 1377701
+      },
+      {
+        "perdida": "referencia BS con HV",
+        "ecm_x1e4": 73.87473184263047,
+        "skill_vs_bs_hv": 0.0,
+        "skill_vs_mercado": -0.008063557634292007,
+        "sesgo_suma_pred_sobre_pago": 0.9973296238107444,
+        "mae_pct_spot": 5.25194358903685,
+        "n_train": 800000,
+        "n_test": 1377701
+      },
+      {
+        "perdida": "referencia mercado",
+        "ecm_x1e4": 73.28380366809266,
+        "skill_vs_bs_hv": 0.007999056778935199,
+        "skill_vs_mercado": 0.0,
+        "sesgo_suma_pred_sobre_pago": 1.0341284752658675,
+        "mae_pct_spot": 5.35803020860768,
+        "n_train": 800000,
+        "n_test": 1377701
+      }
+    ]
+  },
+  "notes": ""
+}

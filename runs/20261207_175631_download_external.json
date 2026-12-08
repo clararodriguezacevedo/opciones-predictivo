@@ -1,0 +1,43 @@
+{
+  "name": "download_external",
+  "started": "2026-12-07T17:56:31",
+  "status": "ok",
+  "duration_s": 2270.524,
+  "git": {
+    "commit": null,
+    "branch": null,
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "what": [
+      "info"
+    ],
+    "start": "2018-01-01",
+    "fred": [
+      "VIXCLS",
+      "VXVCLS",
+      "DGS1MO",
+      "DGS3MO",
+      "DGS6MO",
+      "DGS1"
+    ]
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {},
+  "timings_s": {
+    "info": 2270.433
+  },
+  "metrics": {},
+  "notes": ""
+}

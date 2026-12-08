@@ -1,0 +1,18 @@
+# entorno
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# datos y herramientas, se bajan aparte (ver docs/datos.md)
+data/
+tools/
+
+# artefactos pesados, solo se versiona el split
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/split.csv
+
+# notas privadas para Claude
+CLAUDE.md
+.claude/

@@ -1,0 +1,33 @@
+{
+  "name": "eda_calidad_cobertura",
+  "started": "2026-12-07T18:16:52",
+  "status": "ok",
+  "duration_s": 2.158,
+  "git": {
+    "commit": null,
+    "branch": null,
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "seed": 42,
+    "snapshot": "una fecha por mes"
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {},
+  "timings_s": {
+    "carga": 0.379
+  },
+  "metrics": {},
+  "notes": ""
+}

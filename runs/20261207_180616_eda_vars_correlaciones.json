@@ -1,0 +1,74 @@
+{
+  "name": "eda_vars_correlaciones",
+  "started": "2026-12-07T18:06:16",
+  "status": "error ValueError underlying array is read-only",
+  "duration_s": 56.165,
+  "git": {
+    "commit": null,
+    "branch": null,
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "n_symbols": 200,
+    "seed": 42,
+    "n_corr": 400000,
+    "n_mi": 8000,
+    "n_gbm": 200000
+  },
+  "features": [
+    "log_mid",
+    "log_mid_spot",
+    "spread_rel",
+    "log_vol",
+    "abs_delta",
+    "log_gamma_s",
+    "log_vega",
+    "log_vega_s",
+    "log_theta_abs",
+    "log_rho_abs",
+    "log_strike",
+    "log_spot",
+    "log_mk",
+    "sqrt_T",
+    "es_call",
+    "log_hv",
+    "log_hv_week_ago",
+    "log_hv_month_ago",
+    "log_hv_year_high",
+    "log_hv_year_low",
+    "log_iv",
+    "log_iv_week_ago",
+    "log_iv_month_ago",
+    "log_iv_year_high",
+    "log_iv_year_low",
+    "log_vix",
+    "log_vxv",
+    "vix_term",
+    "dgs1mo",
+    "dgs3mo",
+    "dgs6mo",
+    "dgs1"
+  ],
+  "n_features": 32,
+  "data": {
+    "filas": 400000,
+    "pct_completas": 38.65325
+  },
+  "timings_s": {
+    "armado": 4.194,
+    "pearson_spearman": 4.337,
+    "informacion_mutua": 47.634
+  },
+  "metrics": {},
+  "notes": ""
+}

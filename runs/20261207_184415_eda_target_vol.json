@@ -1,0 +1,431 @@
+{
+  "name": "eda_target_vol",
+  "started": "2026-12-07T18:44:15",
+  "status": "ok",
+  "duration_s": 25.422,
+  "git": {
+    "commit": null,
+    "branch": null,
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "acciones_hv": 300,
+    "ventanas_hv": [
+      10,
+      20,
+      21,
+      30,
+      60
+    ],
+    "meses_iv": [
+      "03",
+      "09"
+    ],
+    "frac_muestra_iv": 0.3,
+    "seed": 0
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "acciones_hv": 300,
+    "filas_muestra_iv": 6111963,
+    "fechas": 230
+  },
+  "timings_s": {
+    "hv": 2.916,
+    "carga_iv": 4.937,
+    "iv": 16.878,
+    "figuras": 0.683
+  },
+  "metrics": {
+    "hv": [
+      {
+        "ventana": 10,
+        "estimador": "desvio",
+        "n": 267264,
+        "ratio_mediano": 1.0443028544425865,
+        "frac_dentro_1pct": 0.02723150143678161
+      },
+      {
+        "ventana": 10,
+        "estimador": "rms",
+        "n": 267264,
+        "ratio_mediano": 1.0458428597428568,
+        "frac_dentro_1pct": 0.02772165349616858
+      },
+      {
+        "ventana": 20,
+        "estimador": "desvio",
+        "n": 267264,
+        "ratio_mediano": 0.9822659943139327,
+        "frac_dentro_1pct": 0.05469872485632184
+      },
+      {
+        "ventana": 20,
+        "estimador": "rms",
+        "n": 267264,
+        "ratio_mediano": 0.9843020262595326,
+        "frac_dentro_1pct": 0.05520010177203065
+      },
+      {
+        "ventana": 21,
+        "estimador": "desvio",
+        "n": 267264,
+        "ratio_mediano": 0.98060170041733,
+        "frac_dentro_1pct": 0.059502963362068964
+      },
+      {
+        "ventana": 21,
+        "estimador": "rms",
+        "n": 267264,
+        "ratio_mediano": 0.9827600183043484,
+        "frac_dentro_1pct": 0.06040095186781609
+      },
+      {
+        "ventana": 30,
+        "estimador": "desvio",
+        "n": 267264,
+        "ratio_mediano": 1.000000182803595,
+        "frac_dentro_1pct": 0.9851008740421456
+      },
+      {
+        "ventana": 30,
+        "estimador": "rms",
+        "n": 267264,
+        "ratio_mediano": 1.0089852963846662,
+        "frac_dentro_1pct": 0.3270025143678161
+      },
+      {
+        "ventana": 60,
+        "estimador": "desvio",
+        "n": 267264,
+        "ratio_mediano": 0.9951940783394531,
+        "frac_dentro_1pct": 0.043660949473180076
+      },
+      {
+        "ventana": 60,
+        "estimador": "rms",
+        "n": 267264,
+        "ratio_mediano": 0.9959619031636859,
+        "frac_dentro_1pct": 0.0432269216954023
+      }
+    ],
+    "iv": {
+      "filas": 6111963,
+      "con_iv_mid": 0.7852115596903974,
+      "iv_mid_nan_por_bid_cero": 0.15767274769169906,
+      "iv_mid_nan_con_bid": 0.05711569261790361,
+      "dif_mediana": {
+        "point": 0.002293795347213745,
+        "low": 0.0020788908004760742,
+        "high": 0.0025257080793380736
+      },
+      "dif_abs_mediana": 0.01434779167175293,
+      "dif_p90_abs": 0.18590166568756095,
+      "frac_dif_abs_menor_1pt": 0.4294294664145565,
+      "frac_dif_abs_menor_5pt": 0.7224797922888184,
+      "spearman": {
+        "test": "spearman",
+        "statistic": 0.8405249766474985,
+        "p_value": 0.0,
+        "n": 5000,
+        "effect": 0.8405249766474985,
+        "effect_name": "rho",
+        "ci_low": 0.8258581925058399,
+        "ci_high": 0.8550353871907255,
+        "extra": {}
+      },
+      "sin_iv_con_bid_debajo_cota": 0.9854962949945816,
+      "sin_iv_con_bid_frac_dentro_dinero": 0.990065313534253,
+      "frac_misma_vol_call_put": 0.3112120111789715,
+      "pares_call_put": 917079
+    },
+    "iv_por_moneyness": [
+      {
+        "call_put": "Call",
+        "z": "dentro <-2",
+        "n": 507877,
+        "mediana": 0.04262000322341919,
+        "mad": 0.09308376908302307
+      },
+      {
+        "call_put": "Call",
+        "z": "dentro -2 a -1",
+        "n": 351099,
+        "mediana": 0.007499814033508301,
+        "mad": 0.025939911603927612
+      },
+      {
+        "call_put": "Call",
+        "z": "dentro -1 a -0.25",
+        "n": 385460,
+        "mediana": 0.00276869535446167,
+        "mad": 0.011855274438858032
+      },
+      {
+        "call_put": "Call",
+        "z": "en el dinero",
+        "n": 305067,
+        "mediana": 0.0016759634017944336,
+        "mad": 0.007319152355194092
+      },
+      {
+        "call_put": "Call",
+        "z": "fuera 0.25 a 1",
+        "n": 415286,
+        "mediana": 0.0012018978595733643,
+        "mad": 0.0057386308908462524
+      },
+      {
+        "call_put": "Call",
+        "z": "fuera 1 a 2",
+        "n": 314504,
+        "mediana": 0.001038476824760437,
+        "mad": 0.006564706563949585
+      },
+      {
+        "call_put": "Call",
+        "z": "fuera >2",
+        "n": 117399,
+        "mediana": 0.001125037670135498,
+        "mad": 0.017107754945755005
+      },
+      {
+        "call_put": "Put",
+        "z": "dentro <-2",
+        "n": 355098,
+        "mediana": 0.034296080470085144,
+        "mad": 0.09466248750686646
+      },
+      {
+        "call_put": "Put",
+        "z": "dentro -2 a -1",
+        "n": 362479,
+        "mediana": 0.008707761764526367,
+        "mad": 0.0347709059715271
+      },
+      {
+        "call_put": "Put",
+        "z": "dentro -1 a -0.25",
+        "n": 424599,
+        "mediana": 0.0015837550163269043,
+        "mad": 0.012728512287139893
+      },
+      {
+        "call_put": "Put",
+        "z": "en el dinero",
+        "n": 304318,
+        "mediana": 0.00041937828063964844,
+        "mad": 0.006731703877449036
+      },
+      {
+        "call_put": "Put",
+        "z": "fuera 0.25 a 1",
+        "n": 378660,
+        "mediana": 0.00017024576663970947,
+        "mad": 0.005307033658027649
+      },
+      {
+        "call_put": "Put",
+        "z": "fuera 1 a 2",
+        "n": 323752,
+        "mediana": 8.386373519897461e-05,
+        "mad": 0.00579109787940979
+      },
+      {
+        "call_put": "Put",
+        "z": "fuera >2",
+        "n": 242799,
+        "mediana": 0.0003509521484375,
+        "mad": 0.010432064533233643
+      }
+    ],
+    "iv_por_dte": [
+      {
+        "dte_b": "(0, 14]",
+        "n": 801579,
+        "mediana": 0.003110170364379883,
+        "mad": 0.03231614828109741
+      },
+      {
+        "dte_b": "(14, 30]",
+        "n": 1643557,
+        "mediana": 0.002075865864753723,
+        "mad": 0.015313982963562012
+      },
+      {
+        "dte_b": "(30, 45]",
+        "n": 934601,
+        "mediana": 0.0017496943473815918,
+        "mad": 0.013878613710403442
+      },
+      {
+        "dte_b": "(45, 60]",
+        "n": 1120204,
+        "mediana": 0.002172425389289856,
+        "mad": 0.010582253336906433
+      },
+      {
+        "dte_b": "(60, 400]",
+        "n": 290557,
+        "mediana": 0.0017718076705932617,
+        "mad": 0.00855100154876709
+      }
+    ],
+    "iv_por_anio": [
+      {
+        "date": 2019,
+        "spot_fuente": "paridad",
+        "n": 10954,
+        "mediana": 0.0011954978108406067,
+        "mad": 0.006042540073394775
+      },
+      {
+        "date": 2019,
+        "spot_fuente": "yahoo",
+        "n": 56362,
+        "mediana": 0.0018580704927444458,
+        "mad": 0.008612334728240967
+      },
+      {
+        "date": 2020,
+        "spot_fuente": "paridad",
+        "n": 71900,
+        "mediana": 0.0031808465719223022,
+        "mad": 0.029405221343040466
+      },
+      {
+        "date": 2020,
+        "spot_fuente": "yahoo",
+        "n": 356468,
+        "mediana": 0.0017064660787582397,
+        "mad": 0.016095325350761414
+      },
+      {
+        "date": 2021,
+        "spot_fuente": "paridad",
+        "n": 80581,
+        "mediana": 0.004738658666610718,
+        "mad": 0.022386997938156128
+      },
+      {
+        "date": 2021,
+        "spot_fuente": "yahoo",
+        "n": 439764,
+        "mediana": 0.0025062114000320435,
+        "mad": 0.013178437948226929
+      },
+      {
+        "date": 2022,
+        "spot_fuente": "paridad",
+        "n": 67067,
+        "mediana": 0.006287217140197754,
+        "mad": 0.026022911071777344
+      },
+      {
+        "date": 2022,
+        "spot_fuente": "yahoo",
+        "n": 480377,
+        "mediana": 0.004155904054641724,
+        "mad": 0.014712035655975342
+      },
+      {
+        "date": 2023,
+        "spot_fuente": "paridad",
+        "n": 49358,
+        "mediana": 0.0048558712005615234,
+        "mad": 0.027783125638961792
+      },
+      {
+        "date": 2023,
+        "spot_fuente": "yahoo",
+        "n": 496336,
+        "mediana": 0.004947945475578308,
+        "mad": 0.016748249530792236
+      },
+      {
+        "date": 2024,
+        "spot_fuente": "paridad",
+        "n": 43844,
+        "mediana": 1.9088387489318848e-05,
+        "mad": 0.022892490029335022
+      },
+      {
+        "date": 2024,
+        "spot_fuente": "yahoo",
+        "n": 598147,
+        "mediana": 0.0005733072757720947,
+        "mad": 0.012211084365844727
+      },
+      {
+        "date": 2025,
+        "spot_fuente": "paridad",
+        "n": 132395,
+        "mediana": 0.010488241910934448,
+        "mad": 0.020595550537109375
+      },
+      {
+        "date": 2025,
+        "spot_fuente": "yahoo",
+        "n": 733133,
+        "mediana": 0.00014850497245788574,
+        "mad": 0.014888882637023926
+      },
+      {
+        "date": 2026,
+        "spot_fuente": "paridad",
+        "n": 634834,
+        "mediana": 0.00294533371925354,
+        "mad": 0.010591834783554077
+      },
+      {
+        "date": 2026,
+        "spot_fuente": "yahoo",
+        "n": 538978,
+        "mediana": 0.00016359984874725342,
+        "mad": 0.014649569988250732
+      }
+    ],
+    "iv_intradia": [
+      {
+        "foto_intradia": false,
+        "n": 4063482,
+        "mediana": 0.0016633719205856323,
+        "mad": 0.014988750219345093
+      },
+      {
+        "foto_intradia": true,
+        "n": 727016,
+        "mediana": 0.003798961639404297,
+        "mad": 0.011793211102485657
+      }
+    ],
+    "gap_put_call": {
+      "con_dividendo": {
+        "n": 42900,
+        "gap_mediano_q_estimado": 0.008337020874023438,
+        "gap_mediano_q_cero": -0.0032069637715815835,
+        "gap_abs_mediano_q_estimado": 0.02163843810558319,
+        "gap_abs_mediano_q_cero": 0.017211092996597288
+      },
+      "sin_dividendo": {
+        "n": 24117,
+        "gap_mediano_q_estimado": 0.00280076265335083,
+        "gap_mediano_q_cero": 0.0028007662415504564,
+        "gap_abs_mediano_q_estimado": 0.012855887413024902,
+        "gap_abs_mediano_q_cero": 0.012855868709087503
+      }
+    }
+  },
+  "notes": ""
+}

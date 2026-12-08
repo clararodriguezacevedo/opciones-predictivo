@@ -1,0 +1,5 @@
+predictor,r2_pago_S,r2_residuo_mercado,n
+mercado (medio),0.479536,-0.00132326,2794981
+BS con HV,0.468957,-0.021676,2794981
+BS con IV anterior,0.478998,-0.00235833,2794981
+oraculo BS con vol realizada (mira el futuro),0.502376,0.0426187,2794981

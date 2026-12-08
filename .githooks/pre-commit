@@ -1,0 +1,21 @@
+#!/bin/sh
+# corre antes de cada commit, frena si algo falla
+. .githooks/_python.sh
+
+expected="spainpenguincubes@gmail.com"
+author=$(git config user.email)
+if [ "$author" != "$expected" ]; then
+  echo "el autor tiene que ser $expected y es $author"
+  exit 1
+fi
+
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+if [ -n "$staged" ]; then
+  echo "$staged" | tr '\n' '\0' | xargs -0 "$PY" scripts/check_style.py || exit 1
+fi
+
+echo "auditoria de leakage"
+"$PY" scripts/check_leakage.py || exit 1
+
+echo "tests"
+"$PY" -m pytest -q tests || exit 1

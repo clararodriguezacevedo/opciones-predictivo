@@ -1,0 +1,21 @@
+vol_supuesta,dist,target,var_irreducible,var_total_obs,r2_max
+rv_hasta_venc,normal,pago/S,0.00674864,0.0140173,0.518551
+rv_hasta_venc,normal,(pago - mid)/S,0.00674864,0.00704417,0.0419536
+rv_hasta_venc,normal,(pago - mid)/(S raiz T),0.0830365,0.0892214,0.0693207
+rv_hasta_venc,normal,pago/mid,7.55447,6.09549,-0.239355
+rv_hasta_venc,normal,log(rv/iv),0.0326742,0.206129,0.841486
+rv_hasta_venc,t4,pago/S,0.0108544,0.0140173,0.225643
+rv_hasta_venc,t4,(pago - mid)/S,0.0108544,0.00704417,-0.540911
+rv_hasta_venc,t4,(pago - mid)/(S raiz T),0.13044,0.0892214,-0.461975
+rv_hasta_venc,t4,pago/mid,31.8355,6.09549,-4.2228
+rv_hasta_venc,t4,log(rv/iv),0.0782645,0.206129,0.620312
+iv_mid,normal,pago/S,0.0092598,0.0137112,0.324652
+iv_mid,normal,(pago - mid)/S,0.0092598,0.00709959,-0.304273
+iv_mid,normal,(pago - mid)/(S raiz T),0.12306,0.088513,-0.390305
+iv_mid,normal,pago/mid,5.28103,6.42097,0.177533
+iv_mid,normal,log(rv/iv),0.0325259,0.206129,0.842206
+iv_mid,t4,pago/S,0.0141816,0.0137112,-0.0343131
+iv_mid,t4,(pago - mid)/S,0.0141816,0.00709959,-0.997528
+iv_mid,t4,(pago - mid)/(S raiz T),0.178247,0.088513,-1.01379
+iv_mid,t4,pago/mid,28.5035,6.42097,-3.43913
+iv_mid,t4,log(rv/iv),0.0788772,0.206129,0.61734

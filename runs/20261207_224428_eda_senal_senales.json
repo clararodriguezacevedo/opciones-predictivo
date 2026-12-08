@@ -1,0 +1,340 @@
+{
+  "name": "eda_senal_senales",
+  "started": "2026-12-07T22:44:28",
+  "status": "ok",
+  "duration_s": 769.177,
+  "git": {
+    "commit": null,
+    "branch": null,
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "muestra": "4% de filas con vencimiento cumplido, semilla 42",
+    "n_boot": 500,
+    "bloque": "vencimiento",
+    "n_mi": 60000,
+    "n_train_sondeo": 700000,
+    "n_permutation": 150000,
+    "sondeo": "HGB, train anios <= 2023, test >= 2025, sombras permutadas, desplazadas y ruido"
+  },
+  "features": [
+    "otm",
+    "raiz_T",
+    "es_call",
+    "z_prev",
+    "log_iv_hv_prev",
+    "iv_vs_atm_prev",
+    "dias_desde_cot",
+    "log_atm_prev",
+    "log_atm_hv_prev",
+    "skew_prev",
+    "curv_prev",
+    "pend_plazo_prev",
+    "cambio_atm_prev",
+    "atm_vs_media60",
+    "spread_atm_prev",
+    "frac_bid_cero_prev",
+    "log_n_contratos_prev",
+    "dias_desde_fecha_ant",
+    "log_hv",
+    "log_vix",
+    "pend_vix",
+    "log_dolar_vol",
+    "frec_saltos",
+    "ret_20",
+    "dias_desde_reporte",
+    "reporte_esperado",
+    "sector_cod",
+    "log_iv_hv_hoy",
+    "spread_rel",
+    "log_prima"
+  ],
+  "n_features": 30,
+  "data": {
+    "filas": 3350086,
+    "cobertura": {
+      "otm": 1.0,
+      "raiz_T": 1.0,
+      "es_call": 1.0,
+      "z_prev": 0.951,
+      "log_iv_hv_prev": 0.834,
+      "iv_vs_atm_prev": 0.797,
+      "dias_desde_cot": 0.899,
+      "log_atm_prev": 0.951,
+      "log_atm_hv_prev": 0.951,
+      "skew_prev": 0.896,
+      "curv_prev": 0.896,
+      "pend_plazo_prev": 0.877,
+      "cambio_atm_prev": 0.933,
+      "atm_vs_media60": 0.947,
+      "spread_atm_prev": 0.98,
+      "frac_bid_cero_prev": 0.999,
+      "log_n_contratos_prev": 0.999,
+      "dias_desde_fecha_ant": 0.999,
+      "log_hv": 0.995,
+      "log_vix": 1.0,
+      "pend_vix": 1.0,
+      "log_dolar_vol": 0.921,
+      "frec_saltos": 0.92,
+      "ret_20": 0.921,
+      "dias_desde_reporte": 0.961,
+      "reporte_esperado": 1.0,
+      "sector_cod": 1.0,
+      "log_iv_hv_hoy": 0.941,
+      "spread_rel": 1.0,
+      "log_prima": 1.0
+    },
+    "figuras": [
+      "../figures/eda/senal/sen_spearman_res_mercado.png",
+      "../figures/eda/senal/sen_spearman_res_bs_hv.png",
+      "../figures/eda/senal/sen_estabilidad_anual.png",
+      "../figures/eda/senal/sen_curvas_res_mercado.png",
+      "../figures/eda/senal/sen_curvas_res_bs_hv.png",
+      "../figures/eda/senal/sen_importancia_hgb.png"
+    ]
+  },
+  "timings_s": {
+    "features": 11.516,
+    "spearman": 253.48,
+    "info_mutua": 23.571,
+    "resumen": 0.065,
+    "curvas": 6.924,
+    "sondeo_hgb": 470.665,
+    "figuras": 2.923
+  },
+  "metrics": {
+    "sondeo": {
+      "res_mercado_ex_ante": {
+        "r2_test": -0.025044652457128835,
+        "r2_predecir_cero": -0.0011915643861770686,
+        "n_train": 700000,
+        "n_test": 1378261
+      },
+      "res_mercado_con_mismo_dia": {
+        "r2_test": -0.0017409465165818538,
+        "r2_predecir_cero": -0.0011915643861770686,
+        "n_train": 700000,
+        "n_test": 1378261
+      },
+      "res_bs_hv_ex_ante": {
+        "r2_test": 0.01632917588531635,
+        "r2_predecir_cero": -7.230499809995905e-06,
+        "n_train": 700000,
+        "n_test": 1377701
+      },
+      "res_bs_hv_con_mismo_dia": {
+        "r2_test": 0.016276869059617005,
+        "r2_predecir_cero": -7.230499809995905e-06,
+        "n_train": 700000,
+        "n_test": 1377701
+      }
+    },
+    "ranking": {
+      "res_mercado": [
+        {
+          "senal": "log_atm_prev",
+          "rho": -0.11692286370510936,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "log_hv",
+          "rho": -0.08920723028962717,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "log_prima",
+          "rho": -0.07892410037335205,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "raiz_T",
+          "rho": -0.07344689199885064,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "log_dolar_vol",
+          "rho": 0.050872712841265245,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "spread_atm_prev",
+          "rho": -0.04643246734069065,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "iv_vs_atm_prev",
+          "rho": 0.04635488293501955,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "log_vix",
+          "rho": -0.041743821929396054,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "log_n_contratos_prev",
+          "rho": 0.03548979737242964,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "skew_prev",
+          "rho": 0.02995231530490631,
+          "anios_mismo_signo": 7
+        },
+        {
+          "senal": "pend_plazo_prev",
+          "rho": 0.029921140090415303,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "reporte_esperado",
+          "rho": -0.02988444527254284,
+          "anios_mismo_signo": 7
+        },
+        {
+          "senal": "frec_saltos",
+          "rho": -0.029663417802048026,
+          "anios_mismo_signo": 6
+        },
+        {
+          "senal": "frac_bid_cero_prev",
+          "rho": 0.02883605429844967,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "atm_vs_media60",
+          "rho": -0.027606247019411632,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "pend_vix",
+          "rho": 0.022957416966518512,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "dias_desde_cot",
+          "rho": 0.02209507151429377,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "spread_rel",
+          "rho": 0.019143675233812302,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "otm",
+          "rho": 0.01837242199414876,
+          "anios_mismo_signo": 7
+        }
+      ],
+      "res_bs_hv": [
+        {
+          "senal": "log_iv_hv_hoy",
+          "rho": 0.18436390985712464,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "log_iv_hv_prev",
+          "rho": 0.16911122695369157,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "log_hv",
+          "rho": -0.1618220829199561,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "log_atm_hv_prev",
+          "rho": 0.12505106511377392,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "log_atm_prev",
+          "rho": -0.09658920100351497,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "iv_vs_atm_prev",
+          "rho": 0.0898917186400626,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "raiz_T",
+          "rho": -0.06028142805306811,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "frec_saltos",
+          "rho": -0.057437727285159126,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "log_prima",
+          "rho": -0.05721373733810827,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "curv_prev",
+          "rho": -0.05281592262918827,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "spread_rel",
+          "rho": 0.047131049755119225,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "log_vix",
+          "rho": -0.04216721490978607,
+          "anios_mismo_signo": 6
+        },
+        {
+          "senal": "atm_vs_media60",
+          "rho": 0.040490186161939314,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "frac_bid_cero_prev",
+          "rho": 0.0404507093533927,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "otm",
+          "rho": 0.029022478335145138,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "dias_desde_reporte",
+          "rho": 0.025314240780740106,
+          "anios_mismo_signo": 7
+        },
+        {
+          "senal": "pend_plazo_prev",
+          "rho": 0.019671666874081367,
+          "anios_mismo_signo": 8
+        },
+        {
+          "senal": "spread_atm_prev",
+          "rho": -0.017361715675510626,
+          "anios_mismo_signo": 5
+        },
+        {
+          "senal": "cambio_atm_prev",
+          "rho": 0.013632300702363714,
+          "anios_mismo_signo": 8
+        }
+      ]
+    }
+  },
+  "notes": ""
+}

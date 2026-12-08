@@ -1,0 +1,101 @@
+{
+  "name": "eda_senal_estrategia",
+  "started": "2026-12-07T22:43:24",
+  "status": "ok",
+  "duration_s": 4.369,
+  "git": {
+    "commit": null,
+    "branch": null,
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "universo": "limpio, DTE 7 a 60, |otm| <= 0.30, mid >= 0.10",
+    "deciles": "dentro de cada fecha",
+    "cobertura": "estatica, delta de la fuente al abrir, hasta el vencimiento",
+    "n_boot": 1000,
+    "bloque": "vencimiento"
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "filas": 74274356.0,
+    "figuras": [
+      "../figures/eda/senal/est_deciles.png",
+      "../figures/eda/senal/est_anual.png",
+      "../figures/eda/senal/est_serie.png"
+    ]
+  },
+  "timings_s": {
+    "deciles": 2.609,
+    "largo_corto": 0.984,
+    "serie": 0.02,
+    "figuras": 0.672
+  },
+  "metrics": {
+    "media_sobre_desvio_por_fecha": {
+      "ls_medio_cubierto": {
+        "iv_hv_hoy": 1.460239214021937,
+        "iv_hv_prev": 0.808769022096655
+      },
+      "ls_spread_cubierto": {
+        "iv_hv_hoy": -2.006272341548661,
+        "iv_hv_prev": -2.3832872517025097
+      }
+    },
+    "largo_corto": {
+      "iv_hv_hoy": {
+        "ls_medio": 0.9331323720940721,
+        "ls_medio_lo": 0.7933898443312983,
+        "ls_medio_hi": 1.0818430965163122,
+        "ls_spread": -2.1734607993212087,
+        "ls_spread_lo": -2.3279954124481175,
+        "ls_spread_hi": -2.0075874901039863,
+        "ls_medio_cubierto": 1.1802882091919469,
+        "ls_medio_cubierto_lo": 1.0844480424121958,
+        "ls_medio_cubierto_hi": 1.2849019268726551,
+        "ls_spread_cubierto": -1.9263049622233341,
+        "ls_spread_cubierto_lo": -2.0210086861252003,
+        "ls_spread_cubierto_hi": -1.8235723594363293,
+        "solo_venta_d10_medio": 1.0717692247673725,
+        "solo_venta_d10_medio_lo": 0.9751679339524043,
+        "solo_venta_d10_medio_hi": 1.1547342239817915,
+        "solo_venta_d10_bid_cubierto": -1.095248749113866,
+        "solo_venta_d10_bid_cubierto_lo": -1.1995104568627566,
+        "solo_venta_d10_bid_cubierto_hi": -1.0247636873758945,
+        "contratos": 15751421.0
+      },
+      "iv_hv_prev": {
+        "ls_medio": 0.44664411657340203,
+        "ls_medio_lo": 0.27573649506267534,
+        "ls_medio_hi": 0.6175628543889065,
+        "ls_spread": -2.614032468729045,
+        "ls_spread_lo": -2.7927027811551857,
+        "ls_spread_hi": -2.4202444411031645,
+        "ls_medio_cubierto": 0.6606634594332605,
+        "ls_medio_cubierto_lo": 0.5657456278569133,
+        "ls_medio_cubierto_hi": 0.7544095576094256,
+        "ls_spread_cubierto": -2.4000131258691857,
+        "ls_spread_cubierto_lo": -2.495273758562178,
+        "ls_spread_cubierto_hi": -2.2958531425390416,
+        "solo_venta_d10_medio": 0.719968351957736,
+        "solo_venta_d10_medio_lo": 0.6125672802916144,
+        "solo_venta_d10_medio_hi": 0.8104483976128642,
+        "solo_venta_d10_bid_cubierto": -1.3704560191622965,
+        "solo_venta_d10_bid_cubierto_lo": -1.487811728036776,
+        "solo_venta_d10_bid_cubierto_hi": -1.2976722513650951,
+        "contratos": 13958332.0
+      }
+    }
+  },
+  "notes": ""
+}

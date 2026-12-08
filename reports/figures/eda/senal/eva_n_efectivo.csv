@@ -1,0 +1,11 @@
+rival,bloque,bloques,efecto_diseno,n_efectivo_muestra,filas_muestra
+bs_hv,acc_venc,224043,2.5889,1.0796e+06,2.79498e+06
+bs_hv,date,1328,1.89667,1.47362e+06,2.79498e+06
+bs_hv,expiration,583,4.04213,691462,2.79498e+06
+bs_hv,mes_venc,94,5.68269,491841,2.79498e+06
+mid,acc_venc,224043,2.58306,1.08204e+06,2.79498e+06
+mid,date,1328,1.88922,1.47944e+06,2.79498e+06
+mid,expiration,583,3.94207,709014,2.79498e+06
+mid,mes_venc,94,5.45885,512009,2.79498e+06
+bs_hv,expiration (base completa),493,88.7357,774326,6.87104e+07
+mid,expiration (base completa),493,85.659,802138,6.87104e+07

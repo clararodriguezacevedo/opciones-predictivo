@@ -1,0 +1,44 @@
+{
+  "name": "eda_vars_dinamica",
+  "started": "2026-12-07T18:14:39",
+  "status": "error MergeError incompatible merge keys [1] dtype('<M8[us]') and dtype('<M8[ms]'), must be the same type",
+  "duration_s": 4.461,
+  "git": {
+    "commit": null,
+    "branch": null,
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "daily_start": "2025-01-01",
+    "min_obs": 200,
+    "umbral_caida_iv": -0.15,
+    "seed": 42,
+    "n_symbols_precios": 200,
+    "n_spearman": 20000
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "filas_vh": 1885246,
+    "acciones": 2342,
+    "filas_diarias": 697329
+  },
+  "timings_s": {
+    "carga": 0.616,
+    "frecuencia": 0.233,
+    "persistencia": 2.874,
+    "prima_volatilidad": 0.739
+  },
+  "metrics": {},
+  "notes": ""
+}
