@@ -1,0 +1,241 @@
+{
+  "name": "familias_pareado",
+  "started": "2026-12-10T21:21:32",
+  "status": "ok",
+  "duration_s": 0.616,
+  "git": {
+    "commit": "e5beac4",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "optuna": "5.1.0"
+    }
+  },
+  "params": {
+    "modelos": [
+      "gam",
+      "mlp",
+      "lin"
+    ]
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {},
+  "timings_s": {},
+  "metrics": {
+    "pareado_gam": {
+      "n": 510,
+      "mean_a": 3609023.678755463,
+      "mean_b": 3609672.5054265186,
+      "median_a": 837.478708141408,
+      "median_b": 839.5466490564124,
+      "wins_b": 354,
+      "losses_b": 156,
+      "ties": 0,
+      "mean_diff": {
+        "point": 648.8266710551143,
+        "low": -2147.423106341507,
+        "high": 2841.5609508404277
+      },
+      "median_diff": {
+        "point": 0.8183832560105504,
+        "low": 0.6430925331901887,
+        "high": 0.9687312863830118
+      },
+      "paired_t": {
+        "test": "paired_t",
+        "statistic": 0.5125420655183008,
+        "p_value": 0.6084940257863983,
+        "n": 510,
+        "effect": 0.022695744134423705,
+        "effect_name": "cohen_dz",
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {}
+      },
+      "wilcoxon": {
+        "test": "wilcoxon_signed_rank",
+        "statistic": 44461.0,
+        "p_value": 5.156817731117581e-10,
+        "n": 510,
+        "effect": 0.3175856644027474,
+        "effect_name": "rank_biserial",
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {}
+      },
+      "sign_test": {
+        "test": "sign_test",
+        "statistic": 354.0,
+        "p_value": 9.869469723704442e-19,
+        "n": 510,
+        "effect": 0.6941176470588235,
+        "effect_name": "prop_wins_b",
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {}
+      },
+      "sign_flip": {
+        "test": "sign_flip_mc",
+        "statistic": 648.8266710551143,
+        "p_value": 0.615819209039548,
+        "n": 510,
+        "effect": null,
+        "effect_name": null,
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {
+          "statistic": "mean",
+          "n_perm": 20000
+        }
+      },
+      "mde": 3546.5249255342324
+    },
+    "pareado_mlp": {
+      "n": 510,
+      "mean_a": 3609023.678755463,
+      "mean_b": 3610016.132193428,
+      "median_a": 837.478708141408,
+      "median_b": 834.4878742417851,
+      "wins_b": 241,
+      "losses_b": 269,
+      "ties": 0,
+      "mean_diff": {
+        "point": 992.453437964185,
+        "low": -427.643004143241,
+        "high": 2786.6808015322963
+      },
+      "median_diff": {
+        "point": -0.10861916612913358,
+        "low": -0.23020708798723888,
+        "high": 0.07937248342283443
+      },
+      "paired_t": {
+        "test": "paired_t",
+        "statistic": 1.2176035982768987,
+        "p_value": 0.22393880945667757,
+        "n": 510,
+        "effect": 0.053916393566060185,
+        "effect_name": "cohen_dz",
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {}
+      },
+      "wilcoxon": {
+        "test": "wilcoxon_signed_rank",
+        "statistic": 61854.0,
+        "p_value": 0.3218638049668775,
+        "n": 510,
+        "effect": 0.05062737423736618,
+        "effect_name": "rank_biserial",
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {}
+      },
+      "sign_test": {
+        "test": "sign_test",
+        "statistic": 241.0,
+        "p_value": 0.231827865484722,
+        "n": 510,
+        "effect": 0.4725490196078431,
+        "effect_name": "prop_wins_b",
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {}
+      },
+      "sign_flip": {
+        "test": "sign_flip_mc",
+        "statistic": 992.453437964185,
+        "p_value": 0.22748862556872157,
+        "n": 510,
+        "effect": null,
+        "effect_name": null,
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {
+          "statistic": "mean",
+          "n_perm": 20000
+        }
+      },
+      "mde": 2283.537011060597
+    },
+    "pareado_lin": {
+      "n": 510,
+      "mean_a": 3609023.678755463,
+      "mean_b": 3607830.806345397,
+      "median_a": 837.478708141408,
+      "median_b": 838.5764246084575,
+      "wins_b": 353,
+      "losses_b": 157,
+      "ties": 0,
+      "mean_diff": {
+        "point": -1192.8724100664697,
+        "low": -4209.77826030889,
+        "high": 915.3285585958502
+      },
+      "median_diff": {
+        "point": 0.9496513408596821,
+        "low": 0.7776682937201258,
+        "high": 1.1322966333485385
+      },
+      "paired_t": {
+        "test": "paired_t",
+        "statistic": -0.930431122021845,
+        "p_value": 0.35258897474817863,
+        "n": 510,
+        "effect": -0.04120018258161593,
+        "effect_name": "cohen_dz",
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {}
+      },
+      "wilcoxon": {
+        "test": "wilcoxon_signed_rank",
+        "statistic": 46352.0,
+        "p_value": 1.6390469637661458e-08,
+        "n": 510,
+        "effect": 0.2885614519780515,
+        "effect_name": "rank_biserial",
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {}
+      },
+      "sign_test": {
+        "test": "sign_test",
+        "statistic": 353.0,
+        "p_value": 2.2412471488524952e-18,
+        "n": 510,
+        "effect": 0.692156862745098,
+        "effect_name": "prop_wins_b",
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {}
+      },
+      "sign_flip": {
+        "test": "sign_flip_mc",
+        "statistic": -1192.8724100664697,
+        "p_value": 0.35873206339683017,
+        "n": 510,
+        "effect": null,
+        "effect_name": null,
+        "ci_low": null,
+        "ci_high": null,
+        "extra": {
+          "statistic": "mean",
+          "n_perm": 20000
+        }
+      },
+      "mde": 3591.8120450172883
+    }
+  },
+  "notes": ""
+}

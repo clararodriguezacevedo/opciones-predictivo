@@ -157,3 +157,5 @@ file,name,started,commit,dirty,status,duration_s,n_features,metrics
 20261210_051335_arboles_confirmar_alpha075.json,arboles_confirmar_alpha075,2026-12-10T05:13:35,fcef52a,True,ok,363.201,30,{}
 20261210_051950_arboles_pareado.json,arboles_pareado,2026-12-10T05:19:50,fcef52a,True,ok,9.102,30,{}
 20261210_041914_familias_estudio_gamh.json,familias_estudio_gamh,2026-12-10T04:19:14,fcef52a,True,ok,4692.238,30,"{""trials"": 7, ""completos"": 7, ""mejor"": 0.017658084671952196}"
+20261210_212114_familias_pareado.json,familias_pareado,2026-12-10T21:21:14,e5beac4,False,ok,6.447,0,{}
+20261210_212132_familias_pareado.json,familias_pareado,2026-12-10T21:21:32,e5beac4,True,ok,0.616,0,{}

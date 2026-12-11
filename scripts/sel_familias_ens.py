@@ -160,8 +160,8 @@ def paired(r, models) -> None:
         j = pd.concat([a, b], axis=1, keys=["a", "b"]).dropna()
         pc = stats.paired_compare(j["a"].to_numpy() * 1e4, j["b"].to_numpy() * 1e4, n_perm=20_000)
         tot = 1 - j["b"].sum() / j["a"].sum()
-        rows.append({"modelo": m, "vencimientos": pc.n, "mejora_total_vs_hgb": tot, "gana_venc": pc.wins_b,
-                     "pierde_venc": pc.losses_b, "dif_media_x1e4": pc.mean_diff.point, "ic_bajo": pc.mean_diff.low,
+        rows.append({"modelo": m, "vencimientos": pc.n, "mejora_total_vs_hgb": tot, "venc_peor_que_hgb": pc.wins_b,
+                     "venc_mejor_que_hgb": pc.losses_b, "dif_media_x1e4": pc.mean_diff.point, "ic_bajo": pc.mean_diff.low,
                      "ic_alto": pc.mean_diff.high, "p_signflip": pc.sign_flip.p_value, "p_wilcoxon": pc.wilcoxon.p_value,
                      "cohen_dz": pc.paired_t.effect})
         r.log_metrics(**{f"pareado_{m}": pc.to_dict()})
