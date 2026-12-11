@@ -45,29 +45,11 @@ def feature_list(sin_mercado: bool = False) -> list[str]:
 
 
 def fold_rows(fold: str, part: str, columns, sample: float | None = None, u_from: float = 0.0) -> pd.DataFrame:
-    # filas de train o valida de un fold, sample se queda con u en [u_from, u_from + sample)
-    split = data.load_split()
-    f = {x.name: x for x in split.folds}.get(fold)
-    if fold == "final":
-        start, end = split.test_start, None
-    else:
-        start, end = f.valid_start, f.valid_end
-    filters = None
-    if sample is not None:
-        filters = [("u", ">=", u_from), ("u", "<", u_from + sample)]
-    if part == "train":
-        df = data.load_features(end=split.train_end(start), columns=[*columns, "u"], filters=filters)
-    else:
-        df = data.load_features(start=start, end=end, columns=[*columns, "u"], filters=filters)
-    masks = data.fold_masks(df["date"], df["expiration"], split)
-    tr, va = masks[fold]
-    return df[tr if part == "train" else va].reset_index(drop=True)
+    return data.fold_rows(fold, part, columns, sample, u_from)
 
 
 def n_train_rows(fold: str) -> int:
-    pairs = data.load_date_expirations()
-    tr, _ = data.fold_masks(pairs["date"], pairs["expiration"])[fold]
-    return int(pairs.loc[tr, "filas"].sum())
+    return data.n_train_rows(fold)
 
 
 def cols_for(feats) -> list[str]:

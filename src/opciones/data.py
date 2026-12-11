@@ -230,3 +230,74 @@ def save_surface(df: pd.DataFrame) -> None:
 
 def load_surface() -> pd.DataFrame:
     return pd.read_parquet(_require(SURFACE_FILE))
+
+
+def fold_rows(fold: str, part: str, columns, sample: float | None = None, u_from: float = 0.0) -> pd.DataFrame:
+    # filas de train o valida (test en "final") de un fold, sample se queda con u en [u_from, u_from + sample)
+    split = load_split()
+    f = {x.name: x for x in split.folds}.get(fold)
+    if fold == "final":
+        start, end = split.test_start, None
+    else:
+        start, end = f.valid_start, f.valid_end
+    filters = None
+    if sample is not None:
+        filters = [("u", ">=", u_from), ("u", "<", u_from + sample)]
+    if part == "train":
+        df = load_features(end=split.train_end(start), columns=[*columns, "u"], filters=filters)
+    else:
+        df = load_features(start=start, end=end, columns=[*columns, "u"], filters=filters)
+    tr, va = fold_masks(df["date"], df["expiration"], split)[fold]
+    return df[tr if part == "train" else va].reset_index(drop=True)
+
+
+def n_train_rows(fold: str) -> int:
+    pairs = load_date_expirations()
+    tr, _ = fold_masks(pairs["date"], pairs["expiration"])[fold]
+    return int(pairs.loc[tr, "filas"].sum())
+
+
+# modelo final, config en config/modelo_final.json y partes en artifacts/modelo_final
+# xgb es un booster de xgboost (save_model en json), meta un dict en json, el resto objetos en joblib
+
+FINAL_CONFIG = paths.CONFIG / "modelo_final.json"
+MODEL_DIR = paths.ARTIFACTS / "modelo_final"
+PREDICTIONS_FILE = paths.ARTIFACTS / "predicciones_test.parquet"
+
+
+def load_final_config() -> dict:
+    return json.loads(_require(FINAL_CONFIG).read_text(encoding="utf-8"))
+
+
+def save_model_part(name: str, obj, model_dir=None) -> None:
+    d = MODEL_DIR if model_dir is None else model_dir
+    d.mkdir(parents=True, exist_ok=True)
+    if name == "xgb":
+        obj.save_model(str(d / "xgb.json"))
+    elif name == "meta":
+        (d / "meta.json").write_text(json.dumps(obj, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+    else:
+        import joblib
+        joblib.dump(obj, d / f"{name}.joblib")
+
+
+def load_model_part(name: str, model_dir=None):
+    d = MODEL_DIR if model_dir is None else model_dir
+    if name == "xgb":
+        import xgboost as xgb
+        bst = xgb.Booster()
+        bst.load_model(str(_require(d / "xgb.json")))
+        return bst
+    if name == "meta":
+        return json.loads(_require(d / "meta.json").read_text(encoding="utf-8"))
+    import joblib
+    return joblib.load(_require(d / f"{name}.joblib"))
+
+
+def save_predictions(df: pd.DataFrame) -> None:
+    paths.ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(PREDICTIONS_FILE, index=False, compression="zstd")
+
+
+def load_predictions(columns=None) -> pd.DataFrame:
+    return pd.read_parquet(_require(PREDICTIONS_FILE), columns=columns)

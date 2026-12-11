@@ -218,8 +218,10 @@ def earnings_jumps(spot: pd.DataFrame, events: pd.DataFrame, n_last: int = 8) ->
 
 def vol_error_sums() -> pd.DataFrame:
     # error medio de la vol efectiva por accion y vencimiento, contra la IV ATM anterior y contra la HV
+    # todos los anios de la tabla, el test llega a 2026 (antes el rango cortaba en 2025 y no cambia nada antes del test)
+    years = sorted(pd.to_datetime(data.load_date_expirations()["date"]).dt.year.unique())
     parts = []
-    for y in range(2019, 2026):
+    for y in years:
         d = data.load_features(start=f"{y}-01-01", end=f"{y}-12-31",
                                columns=["rv_hasta_venc", "log_iv_atm_prev", "log_hv"])
         lr = np.log(d["rv_hasta_venc"].to_numpy(float))

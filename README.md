@@ -8,7 +8,7 @@ Trabajo final de Análisis Predictivo (ITBA). Individual
 
 Black-Scholes es la referencia del mercado pero supone volatilidad constante y que la acción no da saltos. Cada candidato (BS con volatilidad histórica, BS con la IV de la fecha anterior, el precio de mercado y el modelo) se juzga contra lo que la opción terminó pagando al vencimiento. Si el mercado pide más de lo que el modelo espera que pague, la opción está cara. Detalle en [docs/planteo.md](docs/planteo.md)
 
-Estado, datos descargados y documentados (124 millones de cotizaciones de 2348 acciones, 2019 a 2026), planteo definido y EDA terminado ([docs/eda.md](docs/eda.md)). Partición, features, evaluación y baselines listos ([reports/modelos/baseline.md](reports/modelos/baseline.md)). Sigue la selección de modelos ([reports/modelos/plan.md](reports/modelos/plan.md))
+Estado, datos descargados y documentados (124 millones de cotizaciones de 2348 acciones, 2019 a 2026), planteo definido y EDA terminado ([docs/eda.md](docs/eda.md)). Partición, features, evaluación y baselines listos ([reports/modelos/baseline.md](reports/modelos/baseline.md)). Selección de modelos terminada ([reports/modelos/integrador.md](reports/modelos/integrador.md)), modelo final entrenado y evaluado una vez en test ([reports/modelos/test.md](reports/modelos/test.md))
 
 ## Datos
 
@@ -31,17 +31,28 @@ python -m venv .venv
 .venv/Scripts/python scripts/baseline.py folds         # rivales y baselines en los folds walk forward
 ```
 
+Modelo final (configuración en `config/modelo_final.json`, código en `src/opciones/modelo_final.py`)
+
+```
+set OMP_NUM_THREADS=14
+.venv/Scripts/python scripts/train_final.py            # entrena con todo el train anterior al test y guarda en artifacts/modelo_final
+.venv/Scripts/python scripts/predict.py                # aplica el modelo al test, artifacts/predicciones_test.parquet
+.venv/Scripts/python scripts/evaluar_test.py           # evaluación única en test, reports/modelos/test.md y test_*.csv
+.venv/Scripts/python scripts/verificar_final.py --fold f7   # el mismo código entrenado en un fold reproduce la validación
+```
+
 Nada de `data/` ni `tools/` se versiona
 
 ## Estructura
 
 ```
-src/opciones/   data (único acceso a archivos), targets (spot, tasas, pago), features, evaluation, pricing (Black-Scholes e IV), metrics,
-                leakage, stats (tests pareados), tracking (runs y decisiones)
+src/opciones/   data (único acceso a archivos), targets (spot, tasas, pago), features, features_extra, colas (capa de precio),
+                modelo_final (ensamble final), evaluation, pricing (Black-Scholes e IV), metrics, leakage, stats (tests pareados),
+                tracking (runs y decisiones)
 scripts/        pipeline de datos, panel, auditoría de leakage y control de estilo
 scripts/eda/    análisis exploratorio (calidad, vars, target, senal)
 reports/eda/    reportes del EDA, figuras en reports/figures/eda/ y reports/figures/presentacion/
-reports/modelos/ baseline y plan de selección de modelos
+reports/modelos/ baseline, selección de modelos (integrador.md) y evaluación en test (test.md)
 tests/          tests de cada módulo
 docs/           planteo, datos, EDA y decisiones
 runs/           un json por corrida y un índice

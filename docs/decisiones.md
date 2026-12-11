@@ -268,3 +268,162 @@ Evidencia
 }
 ```
 Commit fcef52a (dirty True)
+
+## 2026-12-11 Modelo final F igual
+Decision Ensamble a tercios de HGB cuadratico, XGB pseudohuber y Huber lineal sobre el log de la vol efectiva, valuado con la capa de colas. Supera al punto de partida por encima del piso de ruido y repite en f7, que no se uso para elegir
+Alternativas descartadas B un solo HGB con la capa (-4 bp f1 a f6, -7 bp f7), HGB de Optuna, MLP
+Parametros `{"config": "config/modelo_final.json"}`
+Evidencia
+
+```json
+{
+  "media_f1_f6_vs_bs_hv": 0.0194,
+  "f7_vs_bs_hv": 0.0162,
+  "pareado_vs_A_baja_ecm": 0.00148,
+  "gana": "299 de 510",
+  "t_p": 0.00075,
+  "wilcoxon_p": 0.012,
+  "test": "stats.paired_compare por vencimiento",
+  "run": "integrador_confirmar_confirmar"
+}
+```
+Commit de5e783 (dirty True)
+
+## 2026-12-11 Features C2 para el modelo final
+Decision 45 features, las 30 base sin dias_cot_prev mas vols realizadas, ratios, dias habiles, encodings de error y beta
+Alternativas descartadas features constantes en la fecha
+Evidencia
+
+```json
+{
+  "aporte_bp": 7,
+  "control_leakage": "leads de 7 dias",
+  "reporte": "reports/modelos/features_extra.md"
+}
+```
+Commit de5e783 (dirty True)
+
+## 2026-12-11 Pesos vega3
+Decision Pesos (vega por sigma)^3 en el ajuste del modelo de vol, importan sobre todo para el lineal
+Alternativas descartadas sin pesos
+Parametros `{"pesos": "vega3"}`
+Evidencia
+
+```json
+{
+  "lineal_bp": 8,
+  "reporte": "reports/modelos/integrador.md"
+}
+```
+Commit de5e783 (dirty True)
+
+## 2026-12-11 Capa de colas
+Decision PriceLayer t con nu 15.65, dias habiles, spline en z por 2 plazos y shrink 0.625, ajustada con predicciones fuera de muestra. La perdida robusta la necesita (sin capa OTM muy lejos 0.60 y f7 1.03%)
+Alternativas descartadas BS directo, cola pooled por tramo
+Parametros `{"dist": "t", "nu": 15.65, "tiempo": "bd", "shrink": 0.625}`
+Evidencia
+
+```json
+{
+  "colas_media": 0.0191,
+  "colas_f7": 0.0149,
+  "pareado_p": 0.001,
+  "gana": "298 de 510",
+  "reporte": "reports/modelos/colas.md"
+}
+```
+Commit de5e783 (dirty True)
+
+## 2026-12-11 Pesos iguales en el ensamble
+Decision Tercios, la grilla en f1 a f6 es plana y los pesos optimos (0.3, 0.4, 0.3) dan lo mismo
+Alternativas descartadas pesos optimizados
+Parametros `{"pesos": [0.3333333333333333, 0.3333333333333333, 0.3333333333333333]}`
+Evidencia
+
+```json
+{
+  "run": "integrador_ensamble_ens3"
+}
+```
+Commit de5e783 (dirty True)
+
+## 2026-12-11 Train final con 2 M filas
+Decision 2 M filas del train final con 14 hilos, curva plana de 1 a 4 M filas, train_final reproduce bit a bit sel_integrador en f7 (1.656%)
+Alternativas descartadas 1 M, 4 M
+Parametros `{"filas": 2000000, "OMP_NUM_THREADS": 14}`
+Evidencia
+
+```json
+{
+  "runs": [
+    "integrador_tamano_F_igual_2M",
+    "verificar_final_f7"
+  ]
+}
+```
+Commit de5e783 (dirty True)
+
+## 2026-12-11 Descartes de la integracion
+Decision Fuera MLP, restriccion de interaccion en HGB y HGB de Optuna, que suma 2 a 4 bp en f1 a f6 pero no en f7
+Evidencia
+
+```json
+{
+  "run": "integrador_evaluar_opt"
+}
+```
+Commit de5e783 (dirty True)
+
+## 2026-12-11 Arreglo de vol_error_sums
+Decision Recorre todos los anios de la tabla en vez de 2019 a 2025 fijos. Se corrigio antes de mirar test y no cambia filas de train ni validacion
+Parametros `{"modulo": "features_extra.vol_error_sums"}`
+Commit de5e783 (dirty True)
+
+## 2026-12-11 Resultado en test
+Decision F igual evaluado una sola vez con todo congelado, 25.7 M filas y 161 vencimientos en el pareado. Gana a BS-HV, BS-IV anterior y mercado en los tres semestres, empata con el mercado liquido. Subvalua las colas muy lejanas (0.77)
+Evidencia
+
+```json
+{
+  "bs_hv": [
+    0.0183,
+    0.0158,
+    0.0215,
+    "132 de 161"
+  ],
+  "bs_iv_prev": [
+    0.007,
+    0.0042,
+    0.0098,
+    "100 de 143"
+  ],
+  "mid": [
+    0.0047,
+    0.0025,
+    0.0068,
+    "108 de 161"
+  ],
+  "mid_liquido": [
+    0.0004,
+    -0.0017,
+    0.0028,
+    "83 de 154"
+  ],
+  "sesgo": 0.996,
+  "test": "evaluation.evaluate pareado por vencimiento",
+  "run": "evaluar_test"
+}
+```
+Commit de5e783 (dirty True)
+
+## 2026-12-11 B solo como referencia en test
+Decision B empata con F en test (pareado t p 0.10, Wilcoxon 0.81) y calibra mejor las colas (0.84 contra 0.77). La eleccion ya estaba hecha y no se revisa
+Evidencia
+
+```json
+{
+  "run": "evaluar_test",
+  "csv": "reports/modelos/test_f_vs_b.csv"
+}
+```
+Commit de5e783 (dirty True)

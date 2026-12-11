@@ -176,3 +176,8 @@ file,name,started,commit,dirty,status,duration_s,n_features,metrics
 20261211_010318_integrador_evaluar_opt.json,integrador_evaluar_opt,2026-12-11T01:03:18,bb8874a,True,ok,767.245,45,{}
 20261211_010329_integrador_tamano_F_igual_2M.json,integrador_tamano_F_igual_2M,2026-12-11T01:03:29,bb8874a,True,ok,1072.349,45,"{""filas"": 2000000}"
 20261211_011639_integrador_confirmar_confirmar.json,integrador_confirmar_confirmar,2026-12-11T01:16:39,bb8874a,True,ok,1064.588,45,{}
+20261211_014043_verificar_final_f7.json,verificar_final_f7,2026-12-11T01:40:43,de5e783,True,ok,359.754,45,"{""filas"": 4750772, ""sesgo"": 0.9692822692810851, ""mejora_p_bs_hv"": 0.01655872775135947, ""mejora_p_bs_iv_prev"": 0.008053986715412464, ""mejora_p_mid"": 0.006076775126028222, ""recarga_identica"": true}"
+20261211_014812_integrador_tamano_rerun_f7.json,integrador_tamano_rerun_f7,2026-12-11T01:48:12,de5e783,True,ok,313.481,45,"{""filas"": 2000000}"
+20261211_015346_train_final.json,train_final,2026-12-11T01:53:46,de5e783,True,ok,276.27,45,{}
+20261211_015830_predict_test.json,predict_test,2026-12-11T01:58:30,de5e783,True,ok,333.919,45,{}
+20261211_020416_evaluar_test.json,evaluar_test,2026-12-11T02:04:16,de5e783,True,ok,469.804,45,{}

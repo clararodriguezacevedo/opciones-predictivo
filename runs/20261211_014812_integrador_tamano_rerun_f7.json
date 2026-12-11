@@ -1,0 +1,122 @@
+{
+  "name": "integrador_tamano_rerun_f7",
+  "started": "2026-12-11T01:48:12",
+  "status": "ok",
+  "duration_s": 313.481,
+  "git": {
+    "commit": "de5e783",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "optuna": "5.1.0"
+    }
+  },
+  "params": {
+    "etapa": "tamano",
+    "modelos": [],
+    "cands": [
+      "F_igual"
+    ],
+    "folds": [
+      "f7"
+    ],
+    "sub": null,
+    "tag": "rerun_f7",
+    "capa": "colas",
+    "paso": 0.25,
+    "trials": 40,
+    "minutos": 120,
+    "filas": 2000000
+  },
+  "features": [
+    "log_moneyness",
+    "otm",
+    "mny_hv",
+    "mny_std_prev",
+    "T",
+    "es_call",
+    "log_hv",
+    "log_iv_prev",
+    "log_iv_hv_prev",
+    "log_iv_atm_prev",
+    "log_ivatm_hv_prev",
+    "sonrisa_prev",
+    "skew_prev",
+    "curv_prev",
+    "pend_plazo_prev",
+    "spread_atm_prev",
+    "frac_bid0_prev",
+    "log_n_cadena_prev",
+    "frec_saltos_prev",
+    "volvol_prev",
+    "rev_iv_prev",
+    "log_spot",
+    "dias_desde_reporte_prev",
+    "dias_hasta_reporte_prev",
+    "reporte_en_plazo_prev",
+    "enc_mid_12m_prev",
+    "skew_rel_prev",
+    "log_mid_s_prev",
+    "otm_x_iv_hv_prev",
+    "log_rv5",
+    "log_rv10",
+    "log_rv21",
+    "log_rv63",
+    "log_rv126",
+    "log_rv252",
+    "rv21_hv",
+    "rv5_rv63",
+    "rv21_rv252",
+    "dte_habil",
+    "frac_no_habil",
+    "enc_err_iv_12m_prev",
+    "enc_err_hv_12m_prev",
+    "n_venc_12m_prev",
+    "beta",
+    "r2_mkt"
+  ],
+  "n_features": 45,
+  "data": {},
+  "timings_s": {
+    "contexto": 33.637,
+    "f7_datos": 10.92,
+    "f7_ajuste": 267.136
+  },
+  "metrics": {
+    "filas": 2000000,
+    "folds": [
+      {
+        "cand": "F_igual",
+        "fold": "f7",
+        "filas": 4750772,
+        "segundos": 269,
+        "ecm_x1e4": 67.16404692611768,
+        "sesgo": 0.9692822692810851,
+        "mejora_p_bs_hv": 0.01655872775135947,
+        "venc_gana_p_bs_hv": "42/54",
+        "mejora_p_bs_iv_prev": 0.008053986715412464,
+        "venc_gana_p_bs_iv_prev": "16/23",
+        "mejora_p_mid": 0.006076775126028222,
+        "venc_gana_p_mid": "29/54",
+        "sesgo_ITM profunda": 1.00403040564025,
+        "sesgo_ITM": 0.955949638916482,
+        "sesgo_ATM": 0.9023293336300425,
+        "sesgo_OTM": 0.827637099736453,
+        "sesgo_OTM lejos": 0.7533187449931821,
+        "sesgo_OTM muy lejos": 0.6267385272454564,
+        "mejora_p_mid_liquido": -0.00459469223256237,
+        "mejora_hv_dte7_10": 0.00975990851717834
+      }
+    ]
+  },
+  "notes": ""
+}
