@@ -159,3 +159,20 @@ file,name,started,commit,dirty,status,duration_s,n_features,metrics
 20261210_041914_familias_estudio_gamh.json,familias_estudio_gamh,2026-12-10T04:19:14,fcef52a,True,ok,4692.238,30,"{""trials"": 7, ""completos"": 7, ""mejor"": 0.017658084671952196}"
 20261210_212114_familias_pareado.json,familias_pareado,2026-12-10T21:21:14,e5beac4,False,ok,6.447,0,{}
 20261210_212132_familias_pareado.json,familias_pareado,2026-12-10T21:21:32,e5beac4,True,ok,0.616,0,{}
+20261210_212839_integrador_ajustar_prueba.json,integrador_ajustar_prueba,2026-12-10T21:28:39,bb8874a,True,ok,47.293,45,{}
+20261210_212931_integrador_evaluar_prueba.json,integrador_evaluar_prueba,2026-12-10T21:29:31,bb8874a,True,ok,20.585,45,{}
+20261210_213627_integrador_evaluar_vistazo_f1.json,integrador_evaluar_vistazo_f1,2026-12-10T21:36:27,bb8874a,True,ok,203.407,45,{}
+20261210_213001_integrador_ajustar_hgb.json,integrador_ajustar_hgb,2026-12-10T21:30:01,bb8874a,True,ok,2443.082,45,{}
+20261210_221050_integrador_evaluar_hgb.json,integrador_evaluar_hgb,2026-12-10T22:10:50,bb8874a,True,ok,1457.696,45,{}
+20261210_221048_integrador_ajustar_otros.json,integrador_ajustar_otros,2026-12-10T22:10:48,bb8874a,True,ok,2064.714,45,{}
+20261210_224526_integrador_evaluar_otros.json,integrador_evaluar_otros,2026-12-10T22:45:26,bb8874a,True,ok,585.972,45,{}
+20261210_224519_integrador_ajustar_mlp.json,integrador_ajustar_mlp,2026-12-10T22:45:19,bb8874a,True,ok,1937.192,45,{}
+20261210_231747_integrador_evaluar_mlp.json,integrador_evaluar_mlp,2026-12-10T23:17:47,bb8874a,True,ok,215.695,45,{}
+20261210_225545_integrador_ensamble_ens3.json,integrador_ensamble_ens3,2026-12-10T22:55:45,bb8874a,True,ok,3845.863,45,{}
+20261211_000012_integrador_evaluar_ens.json,integrador_evaluar_ens,2026-12-11T00:00:12,bb8874a,True,ok,751.875,45,{}
+20261211_001337_integrador_tamano_F_igual_4M.json,integrador_tamano_F_igual_4M,2026-12-11T00:13:37,bb8874a,True,ok,1928.19,45,"{""filas"": 4000000}"
+20261210_223525_integrador_optuna_hgb.json,integrador_optuna_hgb,2026-12-10T22:35:25,bb8874a,True,ok,7958.916,45,"{""mejor"": 0.019200508395842437, ""n_trials"": 35}"
+20261211_004824_integrador_ajustar_opt.json,integrador_ajustar_opt,2026-12-11T00:48:24,bb8874a,True,ok,889.643,45,{}
+20261211_010318_integrador_evaluar_opt.json,integrador_evaluar_opt,2026-12-11T01:03:18,bb8874a,True,ok,767.245,45,{}
+20261211_010329_integrador_tamano_F_igual_2M.json,integrador_tamano_F_igual_2M,2026-12-11T01:03:29,bb8874a,True,ok,1072.349,45,"{""filas"": 2000000}"
+20261211_011639_integrador_confirmar_confirmar.json,integrador_confirmar_confirmar,2026-12-11T01:16:39,bb8874a,True,ok,1064.588,45,{}
