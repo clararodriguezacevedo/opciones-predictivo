@@ -1,6 +1,6 @@
 # Análisis exploratorio
 
-Síntesis del EDA. El detalle, con todas las figuras, tests y tablas, está en cuatro reportes
+Síntesis del EDA. El detalle, con todas las figuras, tests y tablas, está en seis reportes
 
 | Reporte | Qué cubre |
 |---|---|
@@ -8,16 +8,21 @@ Síntesis del EDA. El detalle, con todas las figuras, tests y tablas, está en c
 | [variables.md](../reports/eda/variables.md) | distribuciones, categóricas, correlaciones, sonrisa, dinámica temporal, random walk, PCA y clusters |
 | [target.md](../reports/eda/target.md) | precio de la acción, pago al vencimiento, panel, primera comparación de rivales |
 | [senal.md](../reports/eda/senal.md) | rivales contra el pago, prima de volatilidad, target y pérdida, señales contra ruido, estrategia, diseño de la evaluación |
+| [insights.md](../reports/eda/insights.md) | persistencia por acción, calendario, plazo corto, crisis, microestructura, interacciones, features nuevas |
+| [presentacion.md](../reports/eda/presentacion.md) | narrativa y figuras de diapositivas para caso de negocio, dataset, EDA y evaluación, insights verificados |
 
 Pregunta y glosario en [planteo.md](planteo.md). Decisiones con su evidencia en [decisiones.md](decisiones.md)
 
 ## La respuesta corta
 
-1. **Black-Scholes con volatilidad histórica es insesgado en el total pero se equivoca por tramos.** Precio total sobre pago total 1.000 (IC 0.984 a 1.014). En opciones muy fuera del dinero las valúa al 10% a 16% de lo que terminan pagando, porque ignora los saltos
-2. **El mercado le gana a BS con HV por poco y cobra de más.** Su error cuadrático contra el pago es 1.7% menor (IC 1.1% a 2.4%, gana en 364 de 493 vencimientos), pero cobra 3.1% más de lo que las opciones pagan (IC 1.8% a 4.1%), concentrado en puts y opciones fuera del dinero (2.4 a 3.2 veces el pago en las más lejanas)
+1. **Black-Scholes con volatilidad histórica es insesgado en el total pero está mal calibrado.** Precio total sobre pago total 1.000 (IC 0.984 a 1.014). Cuando BS dice que una opción casi no vale nada, termina pagando 5 veces su precio (IC 3.8 a 6.8). Ojo, la cifra anterior de "BS al 10% a 16% en las lejanas" era un artefacto de cortar la moneyness en desvíos de HV, el mismo input de BS. Con un corte neutral por log(K/S) BS queda entre 0.75 y 1.45 (verificado en 2021, 2023 y 2024)
+2. **El mercado le gana a BS con HV por poco y cobra de más.** Su error cuadrático contra el pago es 1.7% menor (IC 1.1% a 2.4%, gana en 364 de 493 vencimientos), pero cobra 3.1% más de lo que las opciones pagan (IC 1.8% a 4.1%). La sobreprima está en los puts lejos del dinero, **los puts a más de 20% fuera del dinero cuestan 3.7 veces lo que pagan** (IC 2.9 a 4.7, corte neutral, entre 3.0 y 4.8 según el año). En calls es 1.4
 3. **Las opciones están caras en general.** La IV supera a la volatilidad realizada en 77% de los contratos y en 83% de las fechas (4.4 puntos de mediana). Comprar pierde en todos los deciles de IV/HV
 4. **Hay señal para ganarle a BS, poca para ganarle al mercado.** log(IV/HV) se asocia con el error de BS (Spearman 0.17, mismo signo los 8 años) y ninguna feature aleatoria supera |0.009|. Contra el mercado la señal es débil (nivel de IV -0.12) y 96% de su residuo es ruido irreducible
-5. **Meta realista.** Pasar de R² 0.47 (BS con HV) hacia el techo simulado de 0.50 a 0.52 contra el pago (el mercado está en 0.48). Una mejora de 2% del ECM sobre BS es alcanzable y detectable con el test propuesto
+5. **Meta realista.** Pasar de R² 0.47 a 0.48 (BS con HV) hacia el techo simulado de 0.50 a 0.52 contra el pago (el mercado está en 0.48 a 0.49). Una mejora de 2% del ECM sobre BS es alcanzable y detectable con el test propuesto
+6. **Buena parte de lo "caro" es el spread.** Contra el pago el bid vale 0.91 y el ask 1.16. La sobreprima del medio es la cuarta parte del medio spread, y con spread de hasta 15% las opciones fuera del dinero quedan casi justas (0.96 a 1.02), salvo los puts muy lejanos
+
+Figuras y narrativa para las diapositivas en [presentacion.md](../reports/eda/presentacion.md). Preguntas de profundización (persistencia por acción, fin de semana, plazo corto, crisis, microestructura, interacciones) en [insights.md](../reports/eda/insights.md)
 
 ## Datos y calidad
 
@@ -71,12 +76,26 @@ Pregunta y glosario en [planteo.md](planteo.md). Decisiones con su evidencia en 
 - **El VIX es una trampa.** Es la feature más usada pero sacarla mejora el test, porque identifica la fecha y el modelo memoriza el movimiento del mercado de cada fecha de train
 - **Estrategia ingenua.** Comprar el decil de IV/HV más bajo y vender el más alto gana 0.93% del spot al medio (1.18% con cobertura delta, positivo los 8 años). Cruzando el spread pierde 2.2%
 
+## Profundización (fase 3)
+
+- **Persistencia.** Una acción con opciones caras en los últimos 12 meses lo sigue siendo, pero poco (ratio futuro de 1.025 en el quintil más barato a 1.056 en el más caro, 6 de 7 años). El spread ATM anterior ordena más (1.020 a 1.080, 7 de 7 años) y después el tamaño
+- **Fin de semana.** El mercado cuenta un día sin rueda como 0.20 de un día hábil (IC 0.13 a 0.26). Contra el pago no cambia nada usar tiempo hábil
+- **Plazo corto.** Con 1 a 3 días el mercado pierde 14.6% contra BS, sobre todo por el ruido del medio en opciones dentro del dinero con spreads de 22%. Se mantienen afuera del universo
+- **Crisis.** En el shock del COVID fallan los dos rivales. La HV llega a su pico 32 a 36 días después que el VIX, y en el mes siguiente BS cobra 56% de más contra 17% del mercado. El fold que incluye 2020 va a dominar las comparaciones, se reporta la mediana entre folds
+- **Superficie.** Skew alto e inversión de plazo son señales contra BS, no contra el mercado
+- **Calls y puts.** Los puts tienen 1.7 a 1.8 veces más señal y algunas señales cambian de signo entre tipos, así que el tipo tiene que interactuar con todo
+- **Interacciones.** Contra el residuo de BS, lineal 0.7%, aditivo no lineal 1.5%, árboles de profundidad 3 1.7%, el modelo completo sin regularizar 1.0% (sobreajusta). En OTM, del quintil más bajo al más alto de IV/HV el mercado pasa de 1.05 a 1.85 y BS de 1.72 a 0.48
+- **Casos para contar.** Un call de GME con strike 22 costó 1.23 USD y pagó 303. Los puts comprados en febrero de 2020 pagaron 5.6 veces su precio. En Netflix la IV cae entre 24% y 37% al día siguiente de cada reporte
+
 ## Implicancias para el modelo
 
-- **Target** `pago_desc / spot` con pérdida cuadrática, Poisson o Tweedie. Nunca MAE, que subvalúa 19%. Variante a probar, pronosticar la vol efectiva (`log(rv/iv)`, R² máximo 0.84) y valuar con BS
+- **Juez** `pago_desc / spot` con ECM. Nunca MAE, que subvalúa 19%
+- **Target de entrenamiento, la vol efectiva.** El modelo predice log(rv hasta el vencimiento / HV) y el precio sale de BS. Aprender `pago/S` directo copia la tendencia del período de train (en 2019 a 2021 los calls pagaron 1.13 veces lo que decía BS) y en 2022 S1 pierde 16% contra BS. La vol efectiva no ve si la acción subió o bajó, solo cuánto se movió, y en el baseline gana a BS con HV en los 7 folds (mediana +1.3%) y al mercado en 6 de 7 (+0.8%). Detalle en [baseline.md](../reports/modelos/baseline.md)
 - **Universo.** Limpio, DTE 7 a 60, |log(K/S)| ≤ 0.30, mid de al menos 0.10
 - **Partición temporal**, test desde 2025-07-01 con hueco de 63 días. Walk forward con 6 folds semestrales de 2022 a 2024, más un fold de enero a abril de 2025. Anexo de estrés con test desde 2025-01-01
 - **Unidad de inferencia, el vencimiento.** Los contratos que vencen el mismo día están correlacionados (efecto de diseño 86 a 89, unas 780 mil observaciones efectivas). IC por bloques y comparaciones pareadas por vencimiento
 - **Poder.** Con el test propuesto se detecta una mejora de 0.7% a 1.9% del ECM de BS y de 0.2% a 0.4% del ECM del mercado
-- **Features prometedoras.** IV/HV y la superficie de la fecha anterior, HV, moneyness y plazo, posición en la sonrisa, frecuencia de saltos, liquidez, tamaño, skew, pendiente de plazo, reversión de la IV y calendario de reportes. El VIX solo con regularización o en interacciones. Sin griegas, sin `act_symbol` en one hot, sin sector, sin día, mes ni año
+- **Familia de modelos.** Aditivo no lineal o boosting poco profundo con regularización fuerte, con el tipo interactuando con todo
+- **Rivales extra.** Mercado con spread hasta 15%, y la lectura de cara o barata contra bid y ask además del medio
+- **Features prometedoras.** IV/HV y la superficie de la fecha anterior, HV, moneyness y plazo, posición en la sonrisa, frecuencia de saltos, liquidez, tamaño, skew, pendiente de plazo, reversión de la IV, calendario de reportes, y de la fase 3 el ratio histórico de la acción (`enc_mid_12m`), el skew relativo a su historia, el precio anterior relativo al spot y la interacción moneyness por IV/HV. El VIX solo con regularización o en interacciones. Sin griegas, sin `act_symbol` en one hot, sin sector, sin día, mes ni año
 - **Reportar por tramos** (moneyness, tipo, plazo, VIX, spread), porque el error total esconde dónde gana cada rival

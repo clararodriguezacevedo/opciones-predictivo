@@ -1,0 +1,41 @@
+{
+  "name": "colas_optuna_convexidad",
+  "started": "2026-12-10T02:44:46",
+  "status": "ok",
+  "duration_s": 561.773,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "optuna": "5.1.0"
+    }
+  },
+  "params": {
+    "estudio": "convexidad",
+    "trials": 40,
+    "sub": 0.25,
+    "modelos": [
+      "ref"
+    ]
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {},
+  "timings_s": {},
+  "metrics": {
+    "mejor_valor": 0.018020844921331103,
+    "mejor_cfg": "{\"modelo\": \"ref\", \"src\": \"oof\", \"disp\": \"s2\", \"layer\": {\"dist\": \"gh\", \"s_const\": 0.24823434600097793}}",
+    "n_trials": 40
+  },
+  "notes": ""
+}

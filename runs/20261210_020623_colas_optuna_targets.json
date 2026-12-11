@@ -1,0 +1,50 @@
+{
+  "name": "colas_optuna_targets",
+  "started": "2026-12-10T02:06:23",
+  "status": "ok",
+  "duration_s": 1157.665,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "optuna": "5.1.0"
+    }
+  },
+  "params": {
+    "estudio": "targets",
+    "trials": 100,
+    "sub": 0.25,
+    "modelos": [
+      "ref",
+      "start",
+      "hv",
+      "blend",
+      "var",
+      "lin",
+      "bd",
+      "bd02",
+      "wvega",
+      "wvega2"
+    ]
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {},
+  "timings_s": {},
+  "metrics": {
+    "mejor_valor": 0.018446676133638245,
+    "mejor_cfg": "{\"modelo\": \"wvega2\", \"src\": \"oof\", \"layer\": {\"dist\": \"bs\", \"tiempo\": \"bd\", \"factor\": null}}",
+    "n_trials": 100
+  },
+  "notes": ""
+}

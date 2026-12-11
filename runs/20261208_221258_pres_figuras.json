@@ -1,0 +1,49 @@
+{
+  "name": "pres_figuras",
+  "started": "2026-12-08T22:12:58",
+  "status": "ok",
+  "duration_s": 0.809,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "figuras": [
+      "f_calibracion",
+      "f_reporte",
+      "f_ruido"
+    ],
+    "dpi": 200,
+    "tamano": [
+      13.333,
+      7.5
+    ]
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "archivos": [
+      "p07_calibracion.png",
+      "p09_reportes.png",
+      "p12_ruido.png"
+    ]
+  },
+  "timings_s": {
+    "f_calibracion": 0.34,
+    "f_reporte": 0.299,
+    "f_ruido": 0.17
+  },
+  "metrics": {},
+  "notes": "figuras de la presentacion, leen reports/figures/presentacion/datos"
+}

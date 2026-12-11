@@ -7,3 +7,5 @@ requests==2.34.2
 scikit-learn==1.9.1
 scipy==1.18.1
 yfinance==1.8.0
+optuna==5.1.0
+xgboost==3.4.1

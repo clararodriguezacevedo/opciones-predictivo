@@ -1,0 +1,13 @@
+objetivo,modelo,r2_val,mejora_ecm,lo,hi
+res_bs,cero (media de train),-4.2357e-06,0,0,0
+res_bs,lineal (ridge),0.0068194,0.00682361,-0.00567753,0.0190514
+res_bs,aditivo (HGB sin interacciones),0.0149464,0.0149505,0.0034724,0.0262771
+res_bs,HGB profundidad 3,0.0168979,0.0169021,0.00443225,0.0304652
+res_bs,HGB completo,0.0102307,0.0102349,-0.00704992,0.0296002
+res_bs,completo sobre aditivo,,-0.00478723,-0.0225971,0.0110517
+res_m,cero (media de train),-6.91442e-05,0,0,0
+res_m,lineal (ridge),-0.00442729,-0.00435784,-0.016124,0.00828752
+res_m,aditivo (HGB sin interacciones),-0.00491639,-0.00484691,-0.0158765,0.00669982
+res_m,HGB profundidad 3,-0.00641216,-0.00634258,-0.019945,0.00748087
+res_m,HGB completo,-0.0213587,-0.0212881,-0.0416653,-0.00430078
+res_m,completo sobre aditivo,,-0.0163619,-0.0391431,0.0024664

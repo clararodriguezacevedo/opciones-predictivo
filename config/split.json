@@ -1,0 +1,41 @@
+{
+  "test_start": "2025-07-01",
+  "gap_days": 63,
+  "folds": [
+    {
+      "name": "f1",
+      "valid_start": "2022-01-01",
+      "valid_end": "2022-06-30"
+    },
+    {
+      "name": "f2",
+      "valid_start": "2022-07-01",
+      "valid_end": "2022-12-31"
+    },
+    {
+      "name": "f3",
+      "valid_start": "2023-01-01",
+      "valid_end": "2023-06-30"
+    },
+    {
+      "name": "f4",
+      "valid_start": "2023-07-01",
+      "valid_end": "2023-12-31"
+    },
+    {
+      "name": "f5",
+      "valid_start": "2024-01-01",
+      "valid_end": "2024-06-30"
+    },
+    {
+      "name": "f6",
+      "valid_start": "2024-07-01",
+      "valid_end": "2024-12-31"
+    },
+    {
+      "name": "f7",
+      "valid_start": "2025-01-01",
+      "valid_end": "2025-04-30"
+    }
+  ]
+}

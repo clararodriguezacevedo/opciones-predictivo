@@ -8,7 +8,7 @@ Trabajo final de Análisis Predictivo (ITBA). Individual
 
 Black-Scholes es la referencia del mercado pero supone volatilidad constante y que la acción no da saltos. Cada candidato (BS con volatilidad histórica, BS con la IV de la fecha anterior, el precio de mercado y el modelo) se juzga contra lo que la opción terminó pagando al vencimiento. Si el mercado pide más de lo que el modelo espera que pague, la opción está cara. Detalle en [docs/planteo.md](docs/planteo.md)
 
-Estado, datos descargados y documentados (124 millones de cotizaciones de 2348 acciones, 2019 a 2026), planteo definido y EDA terminado ([docs/eda.md](docs/eda.md)). Sigue el baseline y la selección de modelos
+Estado, datos descargados y documentados (124 millones de cotizaciones de 2348 acciones, 2019 a 2026), planteo definido y EDA terminado ([docs/eda.md](docs/eda.md)). Partición, features, evaluación y baselines listos ([reports/modelos/baseline.md](reports/modelos/baseline.md)). Sigue la selección de modelos ([reports/modelos/plan.md](reports/modelos/plan.md))
 
 ## Datos
 
@@ -27,6 +27,8 @@ python -m venv .venv
 .venv/Scripts/python scripts/export_data.py             # pasa la base a parquet
 .venv/Scripts/python scripts/download_external.py fred prices info
 .venv/Scripts/python scripts/build_panel.py            # spot, pago al vencimiento y rivales por contrato
+.venv/Scripts/python scripts/build_features.py         # universo de modelado con features ex ante
+.venv/Scripts/python scripts/baseline.py folds         # rivales y baselines en los folds walk forward
 ```
 
 Nada de `data/` ni `tools/` se versiona
@@ -34,11 +36,12 @@ Nada de `data/` ni `tools/` se versiona
 ## Estructura
 
 ```
-src/opciones/   data (único acceso a archivos), targets (spot, tasas, pago), pricing (Black-Scholes e IV), metrics,
+src/opciones/   data (único acceso a archivos), targets (spot, tasas, pago), features, evaluation, pricing (Black-Scholes e IV), metrics,
                 leakage, stats (tests pareados), tracking (runs y decisiones)
 scripts/        pipeline de datos, panel, auditoría de leakage y control de estilo
 scripts/eda/    análisis exploratorio (calidad, vars, target, senal)
-reports/eda/    reportes del EDA, figuras en reports/figures/eda/
+reports/eda/    reportes del EDA, figuras en reports/figures/eda/ y reports/figures/presentacion/
+reports/modelos/ baseline y plan de selección de modelos
 tests/          tests de cada módulo
 docs/           planteo, datos, EDA y decisiones
 runs/           un json por corrida y un índice

@@ -58,3 +58,102 @@ file,name,started,commit,dirty,status,duration_s,n_features,metrics
 20261207_224442_eda_senal_prima.json,eda_senal_prima,2026-12-07T22:44:42,,True,ok,13.081,0,"{""spearman_mensual_caro_vix"": -0.019412635913737673, ""spearman_mensual_logivrv_vix"": -0.14665318065238594, ""frac_meses_caro_significativo"": 0.6276595744680851, ""frac_meses_barato_significativo"": 0.05319148936170213}"
 20261207_224428_eda_senal_senales.json,eda_senal_senales,2026-12-07T22:44:28,,True,ok,769.177,30,{}
 20261207_225746_eda_senal_senales.json,eda_senal_senales,2026-12-07T22:57:46,,True,ok,1062.598,30,{}
+20261208_220457_eda_ins_calendario.json,eda_ins_calendario,2026-12-08T22:04:57,fcef52a,True,error ValueError output array is read-only,11.51,0,"{""peso_fds"": 0.1961848611448141, ""peso_fds_lo"": 0.1295716723897369, ""peso_fds_hi"": 0.26388281972202804, ""n_fds"": 111981, ""n_sem"": 240227}"
+20261208_220328_eda_ins_base.json,eda_ins_base,2026-12-08T22:03:28,fcef52a,True,ok,125.282,0,"{""filas_panel"": 122868557, ""celdas"": 7988787, ""filas_universo"": 83685520.0}"
+20261208_220517_eda_ins_calendario.json,eda_ins_calendario,2026-12-08T22:05:17,fcef52a,True,ok,20.615,0,"{""peso_fds"": 0.1961848611448141, ""peso_fds_lo"": 0.1295716723897369, ""peso_fds_hi"": 0.26388281972202804, ""n_fds"": 111981, ""n_sem"": 240227, ""rho_fracnh_bs"": -0.032560345572031794, ""rho_fracnh_mercado"": -0.01372761587963556, ""corto_filas"": 116867}"
+20261208_220544_pres_datos.json,pres_datos,2026-12-08T22:05:44,fcef52a,True,ok,24.323,0,"{""filas_cadena"": 124441546, ""filas_panel"": 122868557, ""filas_universo"": 83685526, ""acciones_vol_history"": 2355, ""filas_yahoo"": 3913915, ""acciones_yahoo"": 1890, ""acciones"": 2355, ""desaparecen"": 814, ""sin_yahoo"": 465, ""sin_yahoo_y_desaparecen"": 465, ""iv_mediana_desaparecen"": 0.46355, ""iv_mediana_siguen"": 0.36110000000000003, ""hv_mediana_desaparecen"": 0.38770000000000004, ""hv_mediana_siguen"": 0.31505, ""fechas_mediana_desaparecen"": 385.0, ""fechas_mediana_siguen"": 1293.0, ""sonrisa_strikes"": 22, ""sonrisa_spot"": 226.7899932861328, ""sonrisa_hv"": 0.29499998688697815, ""sonrisa_rv"": 0.2524980902671814, ""sonrisa_iv_min"": 0.2246008813381195, ""sonrisa_iv_max"": 0.5113274455070496, ""loteria_filas"": 99390755.0, ""prima_frac_fechas_iv_mayor"": 0.8310708898944194, ""prima_fechas"": 1326, ""prima_dif_mediana_puntos"": 4.1993727684021, ""prima_frac_contratos_iv_mayor"": 0.7754584140719524, ""prima_meses_rv_mayor"": 12, ""prima_meses"": 94, ""ruido_filas"": 3333505, ""ruido_sim_contratos"": 300000, ""r2_BS con HV"": 0.4799793081178001, ""r2_mercado"": 0.4888270800801514, ""r2_oraculo con vol futura"": 0.5125304787341659, ""r2_techo simulado"": 0.503398795727775, ""ruido_frac_ceros"": 0.42147319413050227, ""bs_iv_propia_error_mediano"": 1.9432003915702299e-07, ""reportes_eventos_total"": 35191, ""reportes_eventos_camino"": 8968, ""reportes_suba_previa"": 0.20142154468613893, ""reportes_caida_dia"": -0.24580238071960625, ""gme_spot"": 17.25, ""gme_st"": 325.0, ""gme_calls"": 18, ""gme_costo_total"": 54.26, ""gme_pago_total"": 5554.5}"
+20261208_220906_pres_datos.json,pres_datos,2026-12-08T22:09:06,fcef52a,True,ok,1.195,0,"{""sonrisa_strikes"": 22, ""sonrisa_spot"": 226.7899932861328, ""sonrisa_hv"": 0.29499998688697815, ""sonrisa_rv"": 0.2524980902671814, ""sonrisa_iv_min"": 0.2246008813381195, ""sonrisa_iv_max"": 0.5113274455070496, ""reportes_eventos_total"": 35191, ""reportes_eventos_camino"": 8968, ""reportes_suba_previa"": 0.20142154468613893, ""reportes_caida_dia"": -0.24580238071960625}"
+20261208_220933_pres_figuras.json,pres_figuras,2026-12-08T22:09:33,fcef52a,True,ok,9.783,0,{}
+20261208_221014_pres_figuras.json,pres_figuras,2026-12-08T22:10:14,fcef52a,True,ok,0.865,0,{}
+20261208_221034_pres_figuras.json,pres_figuras,2026-12-08T22:10:34,fcef52a,True,ok,1.056,0,{}
+20261208_220919_build_features_superficie.json,build_features_superficie,2026-12-08T22:09:19,fcef52a,True,ok,80.333,29,"{""faltante_iv_atm"": 0.08082581348294081, ""faltante_skew"": 0.0695820310020636, ""faltante_curv"": 0.22071851015882893, ""faltante_pend_plazo"": 0.2012698471673295, ""faltante_spread_atm"": 0.09863298434209501, ""faltante_frac_bid0"": 0.0, ""faltante_n_cadena"": 0.0, ""faltante_rev_iv"": 0.1120946647119442, ""faltante_volvol"": 0.0496864858393567}"
+20261208_221037_eda_ins_crisis.json,eda_ins_crisis,2026-12-08T22:10:37,fcef52a,True,ok,11.223,0,"{""COVID 2020_antes_mejora"": 0.027843570026605535, ""COVID 2020_durante_mejora"": 0.019960307630528695, ""COVID 2020_despues 0 a 30_mejora"": 0.2447694810476655, ""COVID 2020_despues 30 a 90_mejora"": 0.09531043390619498, ""bajista 2022_antes_mejora"": -0.006249763245714801, ""bajista 2022_durante_mejora"": -0.0001796178211961319, ""bajista 2022_despues 0 a 30_mejora"": 0.014055715199894459, ""bajista 2022_despues 30 a 90_mejora"": 0.027273921479532226, ""aranceles 2025_antes_mejora"": -0.00391029348679206, ""aranceles 2025_durante_mejora"": 0.008369954775748867, ""aranceles 2025_despues 0 a 30_mejora"": 0.05169530703449954, ""aranceles 2025_despues 30 a 90_mejora"": -0.03919523645022305}"
+20261208_221054_pres_figuras.json,pres_figuras,2026-12-08T22:10:54,fcef52a,True,ok,0.987,0,{}
+20261208_221116_pres_figuras.json,pres_figuras,2026-12-08T22:11:16,fcef52a,True,ok,0.396,0,{}
+20261208_221129_pres_figuras.json,pres_figuras,2026-12-08T22:11:29,fcef52a,True,ok,0.294,0,{}
+20261208_221231_pres_figuras.json,pres_figuras,2026-12-08T22:12:31,fcef52a,True,ok,0.68,0,{}
+20261208_221258_pres_figuras.json,pres_figuras,2026-12-08T22:12:58,fcef52a,True,ok,0.809,0,{}
+20261208_221310_pres_figuras.json,pres_figuras,2026-12-08T22:13:10,fcef52a,True,ok,0.484,0,{}
+20261208_221330_pres_figuras.json,pres_figuras,2026-12-08T22:13:30,fcef52a,True,ok,0.408,0,{}
+20261208_221343_pres_figuras.json,pres_figuras,2026-12-08T22:13:43,fcef52a,True,ok,6.099,0,{}
+20261208_220658_eda_ins_persistencia.json,eda_ins_persistencia,2026-12-08T22:06:58,fcef52a,True,ok,445.537,0,"{""mejor_rho"": 0.02632162209053883, ""mejor_q5_q1"": 1.0113498081337062}"
+20261208_221436_eda_ins_features.json,eda_ins_features,2026-12-08T22:14:36,fcef52a,True,ok,27.056,0,{}
+20261208_221508_eda_ins_senales.json,eda_ins_senales,2026-12-08T22:15:08,fcef52a,True,ok,78.218,0,"{""rho_pend_plazo_prev_res_m"": 0.031614043328050054, ""rho_pend_plazo_prev_res_bs"": 0.02606824987079466, ""rho_skew_prev_res_m"": 0.020162469677734975, ""rho_skew_prev_res_bs"": -0.022614142822653806, ""rho_skew_rel_hist_res_m"": 0.007408526338012612, ""rho_skew_rel_hist_res_bs"": -0.038818301788517966, ""ratio_mid"": 1.0341573679175988, ""ratio_bid"": 0.9123610451612781, ""ratio_ask"": 1.1559536906739194}"
+20261208_221638_eda_ins_modelo.json,eda_ins_modelo,2026-12-08T22:16:38,fcef52a,True,error ValueError Input y contains NaN.,3.262,0,{}
+20261208_221654_eda_ins_modelo.json,eda_ins_modelo,2026-12-08T22:16:54,fcef52a,True,ok,271.509,0,"{""interaccion_res_bs"": -0.00478722555371025, ""interaccion_res_m"": -0.016361904006473305}"
+20261208_221126_build_features_tabla.json,build_features_tabla,2026-12-08T22:11:26,fcef52a,True,"error MergeError incompatible merge keys [0] dtype('O') and <StringDtype(na_value=nan)>, must be the same type",723.805,29,{}
+20261208_222346_build_features_tabla.json,build_features_tabla,2026-12-08T22:23:46,fcef52a,True,ok,10.191,29,{}
+20261208_222820_build_features_superficie.json,build_features_superficie,2026-12-08T22:28:20,fcef52a,True,ok,86.064,33,"{""faltante_iv_atm"": 0.08082581348294081, ""faltante_skew"": 0.0695820310020636, ""faltante_curv"": 0.22071851015882893, ""faltante_pend_plazo"": 0.2012698471673295, ""faltante_spread_atm"": 0.09863298434209501, ""faltante_frac_bid0"": 0.0, ""faltante_n_cadena"": 0.0, ""faltante_rev_iv"": 0.1120946647119442, ""faltante_volvol"": 0.0496864858393567, ""faltante_skew_rel"": 0.13951599461470862}"
+20261208_222949_build_features_tabla.json,build_features_tabla,2026-12-08T22:29:49,fcef52a,True,ok,776.497,33,{}
+20261208_224300_curva_aprendizaje.json,curva_aprendizaje,2026-12-08T22:43:00,fcef52a,True,ok,290.092,33,{}
+20261208_224753_curva_aprendizaje.json,curva_aprendizaje,2026-12-08T22:47:53,fcef52a,True,ok,297.262,33,{}
+20261208_225301_curva_aprendizaje.json,curva_aprendizaje,2026-12-08T22:53:01,fcef52a,True,ok,350.091,33,{}
+20261208_225855_curva_aprendizaje.json,curva_aprendizaje,2026-12-08T22:58:55,fcef52a,True,ok,356.124,33,{}
+20261208_230456_curva_aprendizaje.json,curva_aprendizaje,2026-12-08T23:04:56,fcef52a,True,ok,322.835,33,{}
+20261208_231028_baseline.json,baseline,2026-12-08T23:10:28,fcef52a,True,ok,754.004,30,"{""f1_lineal_segundos_fit"": 0.8, ""f1_hgb_defaults_segundos_fit"": 9.5, ""f1_hgb_vol_segundos_fit"": 5.5, ""f2_lineal_segundos_fit"": 0.7, ""f2_hgb_defaults_segundos_fit"": 9.4, ""f2_hgb_vol_segundos_fit"": 5.5, ""f3_lineal_segundos_fit"": 0.7, ""f3_hgb_defaults_segundos_fit"": 9.0, ""f3_hgb_vol_segundos_fit"": 5.6, ""f4_lineal_segundos_fit"": 0.6, ""f4_hgb_defaults_segundos_fit"": 9.5, ""f4_hgb_vol_segundos_fit"": 5.7, ""f5_lineal_segundos_fit"": 0.7, ""f5_hgb_defaults_segundos_fit"": 9.5, ""f5_hgb_vol_segundos_fit"": 5.7, ""f6_lineal_segundos_fit"": 0.8, ""f6_hgb_defaults_segundos_fit"": 11.2, ""f6_hgb_vol_segundos_fit"": 5.5, ""f7_lineal_segundos_fit"": 0.7, ""f7_hgb_defaults_segundos_fit"": 10.0, ""f7_hgb_vol_segundos_fit"": 5.7}"
+20261208_232307_baseline.json,baseline,2026-12-08T23:23:07,fcef52a,True,ok,807.854,33,"{""f1_lineal_segundos_fit"": 0.8, ""f1_hgb_defaults_segundos_fit"": 9.6, ""f1_hgb_vol_segundos_fit"": 6.2, ""f2_lineal_segundos_fit"": 0.7, ""f2_hgb_defaults_segundos_fit"": 10.0, ""f2_hgb_vol_segundos_fit"": 6.4, ""f3_lineal_segundos_fit"": 0.6, ""f3_hgb_defaults_segundos_fit"": 9.3, ""f3_hgb_vol_segundos_fit"": 6.4, ""f4_lineal_segundos_fit"": 0.7, ""f4_hgb_defaults_segundos_fit"": 9.5, ""f4_hgb_vol_segundos_fit"": 6.2, ""f5_lineal_segundos_fit"": 0.7, ""f5_hgb_defaults_segundos_fit"": 9.6, ""f5_hgb_vol_segundos_fit"": 6.1, ""f6_lineal_segundos_fit"": 0.8, ""f6_hgb_defaults_segundos_fit"": 11.2, ""f6_hgb_vol_segundos_fit"": 6.0, ""f7_lineal_segundos_fit"": 0.7, ""f7_hgb_defaults_segundos_fit"": 9.8, ""f7_hgb_vol_segundos_fit"": 6.2}"
+20261208_234719_seleccion_cache.json,seleccion_cache,2026-12-08T23:47:19,fcef52a,True,ok,146.348,30,{}
+20261208_234950_seleccion_familias.json,seleccion_familias,2026-12-08T23:49:50,fcef52a,True,ok,1908.182,30,{}
+20261209_231944_familias_prep.json,familias_prep,2026-12-09T23:19:44,fcef52a,True,ok,64.503,30,{}
+20261209_232124_arboles_optuna_hgb.json,arboles_optuna_hgb,2026-12-09T23:21:24,fcef52a,True,error ImportError DLL load failed while importing _util_cy: An Application Control policy has blocked this file.,6.758,30,{}
+20261209_231904_colas_cache.json,colas_cache,2026-12-09T23:19:04,fcef52a,True,ok,205.976,30,{}
+20261209_232346_colas_grilla_convexidad.json,colas_grilla_convexidad,2026-12-09T23:23:46,fcef52a,True,ok,27.398,0,{}
+20261209_232431_colas_grilla_colas.json,colas_grilla_colas,2026-12-09T23:24:31,fcef52a,True,ok,87.488,0,{}
+20261209_232002_features_extra_build.json,features_extra_build,2026-12-09T23:20:02,fcef52a,True,ok,408.781,0,{}
+20261209_232711_colas_optuna_colas.json,colas_optuna_colas,2026-12-09T23:27:11,fcef52a,True,error ImportError DLL load failed while importing _util_cy: An Application Control policy has blocked this file.,0.997,0,{}
+20261209_232722_colas_optuna_colas.json,colas_optuna_colas,2026-12-09T23:27:22,fcef52a,True,error ImportError DLL load failed while importing _util_cy: An Application Control policy has blocked this file.,0.773,0,{}
+20261209_232736_colas_optuna_colas.json,colas_optuna_colas,2026-12-09T23:27:36,fcef52a,True,error OSError [WinError 1314] A required privilege is not held by the client: 'C:\\Users\\Asus\\AppData\\Local\\Temp\\opciones_optuna\\colas.journal' -> 'C:\\Users\\Asus\\AppData\\Local\\Temp\\opciones_optuna\\colas.journal.lock',0.236,0,{}
+20261209_232746_colas_optuna_colas.json,colas_optuna_colas,2026-12-09T23:27:46,fcef52a,True,ok,24.855,0,"{""mejor_valor"": 0.008828038935228655, ""n_trials"": 4}"
+20261209_232922_familias_estudio_mlp.json,familias_estudio_mlp,2026-12-09T23:29:22,fcef52a,True,error ImportError DLL load failed while importing _util_cy: An Application Control policy has blocked this file.,0.136,30,{}
+20261209_232921_colas_grilla_sonrisa.json,colas_grilla_sonrisa,2026-12-09T23:29:21,fcef52a,True,ok,41.265,0,{}
+20261209_232923_familias_ref_hgb.json,familias_ref_hgb,2026-12-09T23:29:23,fcef52a,True,ok,289.279,30,"{""media_f1_f6"": 0.017953492432292845, ""mediana_7"": 0.015090292172489472, ""f7"": 0.014172860965534939}"
+20261209_233509_colas_grilla_convexidad.json,colas_grilla_convexidad,2026-12-09T23:35:09,fcef52a,True,ok,58.073,0,{}
+20261209_232343_colas_cache.json,colas_cache,2026-12-09T23:23:43,fcef52a,True,ok,2037.478,30,{}
+20261209_235219_colas_optuna_colas.json,colas_optuna_colas,2026-12-09T23:52:19,fcef52a,True,ok,3876.098,0,"{""mejor_valor"": 0.01825024180898464, ""n_trials"": 150}"
+20261209_232702_features_extra_eval_r1.json,features_extra_eval_r1,2026-12-09T23:27:02,fcef52a,True,ok,5451.327,0,{}
+20261210_005703_colas_grilla_convexidad.json,colas_grilla_convexidad,2026-12-10T00:57:03,fcef52a,True,ok,155.589,0,{}
+20261210_005945_colas_grilla_colas.json,colas_grilla_colas,2026-12-10T00:59:45,fcef52a,True,ok,503.038,0,{}
+20261210_010816_colas_grilla_sonrisa.json,colas_grilla_sonrisa,2026-12-10T01:08:16,fcef52a,True,ok,227.709,0,{}
+20261209_235747_colas_cache.json,colas_cache,2026-12-09T23:57:47,fcef52a,True,ok,5986.635,30,{}
+20261210_005833_features_extra_eval_r2.json,features_extra_eval_r2,2026-12-10T00:58:33,fcef52a,True,ok,3048.783,0,{}
+20261210_014952_features_extra_build.json,features_extra_build,2026-12-10T01:49:52,fcef52a,True,ok,415.184,0,{}
+20261210_013759_colas_rvex.json,colas_rvex,2026-12-10T01:37:59,fcef52a,True,ok,1333.57,30,"{""f1_frac_salto"": 0.2546718435496112, ""f2_frac_salto"": 0.25987701491104187, ""f3_frac_salto"": 0.25346318571077076, ""f4_frac_salto"": 0.25663311207114814, ""f5_frac_salto"": 0.2664440951818446, ""f6_frac_salto"": 0.27326295802617995, ""f7_frac_salto"": 0.2768221168390663}"
+20261210_020028_colas_grilla_targets.json,colas_grilla_targets,2026-12-10T02:00:28,fcef52a,True,ok,221.755,0,{}
+20261209_233419_familias_estudio_gam.json,familias_estudio_gam,2026-12-09T23:34:19,fcef52a,True,ok,9038.141,30,"{""trials"": 45, ""completos"": 18, ""mejor"": 0.01715351288457323}"
+20261210_020417_colas_grilla_saltos.json,colas_grilla_saltos,2026-12-10T02:04:17,fcef52a,True,ok,120.116,0,{}
+20261210_020521_familias_confirmar_gam.json,familias_confirmar_gam,2026-12-10T02:05:21,fcef52a,True,ok,631.742,30,"{""media_f1_f6"": 0.017449381476239978, ""mediana_7"": 0.015797077744009846, ""f7"": 0.01516000357747227}"
+20261209_232958_familias_estudio_mlp.json,familias_estudio_mlp,2026-12-09T23:29:58,fcef52a,True,ok,10229.808,30,"{""trials"": 50, ""completos"": 27, ""mejor"": 0.017806201813151085}"
+20261210_020623_colas_optuna_targets.json,colas_optuna_targets,2026-12-10T02:06:23,fcef52a,True,ok,1157.665,0,"{""mejor_valor"": 0.018446676133638245, ""n_trials"": 100}"
+20261210_011211_colas_optuna_sonrisa.json,colas_optuna_sonrisa,2026-12-10T01:12:11,fcef52a,True,ok,5549.748,0,"{""mejor_valor"": 0.01813938139446804, ""n_trials"": 80}"
+20261210_014956_features_extra_eval_r3.json,features_extra_eval_r3,2026-12-10T01:49:56,fcef52a,True,ok,3298.412,0,{}
+20261210_024446_colas_optuna_convexidad.json,colas_optuna_convexidad,2026-12-10T02:44:46,fcef52a,True,ok,561.773,0,"{""mejor_valor"": 0.018020844921331103, ""n_trials"": 40}"
+20261210_024509_features_extra_eval_control.json,features_extra_eval_control,2026-12-10T02:45:09,fcef52a,True,ok,628.928,0,{}
+20261210_012534_arboles_optuna_xgb2.json,arboles_optuna_xgb2,2026-12-10T01:25:34,fcef52a,True,ok,5523.988,30,"{""trials"": 38, ""completos"": 26, ""mejor_valor"": 0.01743235123609586}"
+20261210_025223_familias_confirmar_mlp.json,familias_confirmar_mlp,2026-12-10T02:52:23,fcef52a,True,ok,1002.644,30,"{""media_f1_f6"": 0.017916217411091506, ""mediana_7"": 0.01499987724102314, ""f7"": 0.012668807566426188}"
+20261210_025554_features_extra_eval_r4.json,features_extra_eval_r4,2026-12-10T02:55:54,fcef52a,True,ok,1012.54,0,{}
+20261210_031315_features_extra_eval_final.json,features_extra_eval_final,2026-12-10T03:13:15,fcef52a,True,ok,647.822,0,{}
+20261210_025227_colas_cache.json,colas_cache,2026-12-10T02:52:27,fcef52a,True,ok,2101.785,30,{}
+20261210_025543_colas_optuna_todo.json,colas_optuna_todo,2026-12-10T02:55:43,fcef52a,True,ok,2241.282,0,"{""mejor_valor"": 0.018699459631770776, ""n_trials"": 70}"
+20261210_030916_familias_estudio_lin.json,familias_estudio_lin,2026-12-10T03:09:16,fcef52a,True,ok,1631.953,30,"{""trials"": 14, ""completos"": 11, ""mejor"": 0.017726781436383936}"
+20261210_032414_features_extra_perm_F1.json,features_extra_perm_F1,2026-12-10T03:24:14,fcef52a,True,ok,836.148,0,{}
+20261210_032749_colas_final.json,colas_final,2026-12-10T03:27:49,fcef52a,True,ok,713.835,0,{}
+20261210_033634_familias_confirmar_lin.json,familias_confirmar_lin,2026-12-10T03:36:34,fcef52a,True,ok,229.341,30,"{""media_f1_f6"": 0.01800861301686459, ""mediana_7"": 0.015787130995728815, ""f7"": 0.015787130995728815}"
+20261210_025221_familias_estudio_et.json,familias_estudio_et,2026-12-10T02:52:21,fcef52a,True,ok,3007.783,30,"{""trials"": 6, ""completos"": 6, ""mejor"": 0.017627779224093604}"
+20261210_034030_colas_cache.json,colas_cache,2026-12-10T03:40:30,fcef52a,True,ok,997.327,30,{}
+20261210_033816_features_extra_eval_r5.json,features_extra_eval_r5,2026-12-10T03:38:16,fcef52a,True,ok,1352.595,0,{}
+20261210_034511_arboles_confirmar_base.json,arboles_confirmar_base,2026-12-10T03:45:11,fcef52a,True,ok,1085.154,30,{}
+20261210_040128_features_extra_eval_final.json,features_extra_eval_final,2026-12-10T04:01:28,fcef52a,True,ok,341.437,0,{}
+20261210_034031_colas_optuna_todo2.json,colas_optuna_todo2,2026-12-10T03:40:31,fcef52a,True,ok,1710.57,0,"{""mejor_valor"": 0.018906846064965194, ""n_trials"": 60}"
+20261210_040747_features_extra_eval_robustez.json,features_extra_eval_robustez,2026-12-10T04:07:47,fcef52a,True,ok,344.985,0,{}
+20261210_034029_familias_estudio_knn.json,familias_estudio_knn,2026-12-10T03:40:29,fcef52a,True,ok,2301.455,30,"{""trials"": 1, ""completos"": 1, ""mejor"": 0.014825004483311921}"
+20261210_040942_colas_final.json,colas_final,2026-12-10T04:09:42,fcef52a,True,ok,608.489,0,{}
+20261210_040943_colas_optuna_todo3.json,colas_optuna_todo3,2026-12-10T04:09:43,fcef52a,True,ok,923.55,0,"{""mejor_valor"": 0.01898800056500864, ""n_trials"": 50}"
+20261210_043625_colas_final.json,colas_final,2026-12-10T04:36:25,fcef52a,True,ok,90.583,0,{}
+20261210_040358_arboles_confirmar_variantes.json,arboles_confirmar_variantes,2026-12-10T04:03:58,fcef52a,True,ok,2382.406,30,{}
+20261210_041354_features_extra_eval_r6.json,features_extra_eval_r6,2026-12-10T04:13:54,fcef52a,True,ok,2045.15,0,{}
+20261210_044817_features_extra_eval_final.json,features_extra_eval_final,2026-12-10T04:48:17,fcef52a,True,ok,573.185,0,{}
+20261210_044417_arboles_confirmar_tamano.json,arboles_confirmar_tamano,2026-12-10T04:44:17,fcef52a,True,ok,1718.935,30,{}
+20261210_034239_familias_estudio_rf.json,familias_estudio_rf,2026-12-10T03:42:39,fcef52a,True,ok,5519.737,30,"{""trials"": 4, ""completos"": 4, ""mejor"": 0.017430699778722376}"
+20261210_051335_arboles_confirmar_alpha075.json,arboles_confirmar_alpha075,2026-12-10T05:13:35,fcef52a,True,ok,363.201,30,{}
+20261210_051950_arboles_pareado.json,arboles_pareado,2026-12-10T05:19:50,fcef52a,True,ok,9.102,30,{}
+20261210_041914_familias_estudio_gamh.json,familias_estudio_gamh,2026-12-10T04:19:14,fcef52a,True,ok,4692.238,30,"{""trials"": 7, ""completos"": 7, ""mejor"": 0.017658084671952196}"

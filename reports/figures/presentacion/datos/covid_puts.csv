@@ -1,0 +1,15 @@
+grupo,mny_bin,n,pago_sobre_precio
+covid,ITM profunda,9316,3.16621
+covid,ITM,14278,4.58596
+covid,ATM,13231,8.44764
+covid,OTM,11475,15.9431
+covid,OTM lejos,8357,24.1634
+covid,OTM muy lejos,287,19.5701
+covid,todas,56944,5.59326
+resto,ITM profunda,1.64473e+07,0.956095
+resto,ITM,8.24232e+06,0.938594
+resto,ATM,7.06229e+06,0.889819
+resto,OTM,6.81382e+06,0.764755
+resto,OTM lejos,6.72755e+06,0.565025
+resto,OTM muy lejos,4.40122e+06,0.26875
+resto,todas,4.96945e+07,0.929517

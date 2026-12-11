@@ -66,7 +66,8 @@ Base completa con vencimiento cumplido, excluyendo bid cero, cruzadas, spot disc
 | fuera, 1 a 2 | 1.25 | 0.73 | 1.56 | 0.59 |
 | fuera, más de 2 | **2.38** | **0.16** | **3.22** | **0.10** |
 
-- **El hallazgo central.** En las opciones muy fuera del dinero el mercado cobra 2.4 veces (calls) y 3.2 veces (puts) lo que en promedio terminan pagando, y BS con HV las valúa a un 10% o 16% de lo que pagan. La verdad está en el medio. BS subestima las colas porque supone que la acción no salta, el mercado las sobrevalúa (son "billetes de lotería" y seguros contra caídas). Ahí hay espacio para un modelo que le gane a los dos
+- **Corrección posterior.** Esta tabla corta la moneyness en desvíos de HV, que es el mismo input de BS, y eso exagera los dos extremos (condiciona en la predicción). Con un corte neutral por log(K/S) a más de 20% fuera del dinero, BS con HV queda entre 0.75 y 1.45 y el mercado en 1.1 a 2.0 para calls y **3.0 a 4.8 para puts** (2021, 2023 y 2024). El hallazgo robusto es la sobreprima de los puts lejanos y la mala calibración de BS cuando predice casi cero, ver [presentacion.md](presentacion.md)
+- **Lectura original (sesgada por el corte).** En las opciones muy fuera del dinero el mercado cobra 2.4 veces (calls) y 3.2 veces (puts) lo que en promedio terminan pagando, y BS con HV las valúa a un 10% o 16% de lo que pagan. La verdad está en el medio. BS subestima las colas porque supone que la acción no salta, el mercado las sobrevalúa (son "billetes de lotería" y seguros contra caídas). Ahí hay espacio para un modelo que le gane a los dos
 - Los puts cerca del dinero y algo fuera del dinero son caros (ratio 1.08 a 1.17), consistente con la prima por protección
 
 ### Por plazo y por año ([pago_ratio_plazo](../figures/eda/target/pago_ratio_plazo.png), [pago_sesgo_anio](../figures/eda/target/pago_sesgo_anio.png))

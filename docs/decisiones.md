@@ -180,3 +180,91 @@ Evidencia
 }
 ```
 Commit None (dirty True)
+
+## 2026-12-08 Correccion del hallazgo de moneyness
+Decision El BS con HV al 10 a 16 por ciento en las opciones lejanas era un artefacto de cortar la moneyness en desvios de HV (el input de BS). Con corte neutral por log(K/S) BS queda entre 0.75 y 1.45. Se reporta la sobreprima de los puts lejanos (3.7 veces, IC 2.9 a 4.7) y la mala calibracion de BS (el decil que BS ve casi sin valor paga 5 veces, IC 3.8 a 6.8)
+Evidencia
+
+```json
+{
+  "puts_otm_20_ratio_mercado_por_anio": {
+    "2021": 3.0,
+    "2023": 4.55,
+    "2024": 4.75
+  },
+  "bs_hv_ratio_corte_neutral": [
+    0.75,
+    1.45
+  ],
+  "run": "pres_datos, verificacion manual 2021 2023 2024"
+}
+```
+Commit fcef52a (dirty True)
+
+## 2026-12-08 Target de entrenamiento, vol efectiva
+Decision El modelo aprende log(rv hasta el vencimiento / HV) y el precio sale de BS con sigma = HV por exp(prediccion). El juez sigue siendo pago_desc / spot. Aprender pago/S directo copia el drift del periodo de train y falla cuando cambia el regimen
+Alternativas descartadas pago/S directo (aprende el drift), residuo sobre BS (-17 por ciento en f1), HV escalada por una constante
+Evidencia
+
+```json
+{
+  "hgb_vol_vs_bs_hv_mediana": 0.013,
+  "folds_ganados_vs_bs_hv": "7/7",
+  "ic_excluye_cero": "6/7",
+  "hgb_vol_vs_mercado_mediana": 0.008,
+  "folds_ganados_vs_mercado": "6/7",
+  "hgb_directo_vs_bs_hv_mediana": 0.001,
+  "hgb_directo_f1": -0.163,
+  "escalar_hv_constante_f1_f4": [
+    0.002,
+    0.0
+  ],
+  "ratio_pago_bs_train_2019_2021": {
+    "calls": 1.13,
+    "puts": 0.85
+  },
+  "run": "baseline"
+}
+```
+Commit fcef52a (dirty True)
+
+## 2026-12-08 VIX y tasa fuera de las features
+Decision Sin log_vix, pend_vix ni tasa_3m por defecto, solo como ablacion regularizada. Son constantes dentro de la fecha y el modelo memoriza el periodo de train
+Evidencia
+
+```json
+{
+  "hgb_vol_con_mercado_f1": -0.041,
+  "hgb_vol_sin_mercado_f1": 0.007,
+  "hgb_directo_con_mercado_f2": -0.645,
+  "run": "baseline"
+}
+```
+Commit fcef52a (dirty True)
+
+## 2026-12-08 Tamano de muestra y particion implementada
+Decision 1 M filas por fold para seleccion y 2 a 4 M para el modelo final, con la columna u (hash) para muestras reproducibles y anidadas. Particion en config/split.json con folds f1 a f7 y data.fold_masks, train de cada fold con vencimiento anterior al inicio de su validacion. Universo final 80.2 M filas al sumar los filtros de feriados copiados y ask bajo el intrinseco
+Parametros `{"filas_seleccion": 1000000, "filas_final": [2000000, 4000000]}`
+Evidencia
+
+```json
+{
+  "curva_vol_efectiva_variacion_50k_a_8M": 0.001,
+  "universo": 80200000.0,
+  "train_final": 51800000.0,
+  "test": 25700000.0,
+  "run": "curva_aprendizaje, build_features"
+}
+```
+Commit fcef52a (dirty True)
+
+## 2026-12-08 Sin volumen en dolares como feature
+Decision log_dolar_vol_prev no entra, falta en las 518 acciones sin Yahoo (casi todas deslistadas) y su faltante anticipa la desaparicion. Tamano por log_spot, tamano de la cadena y spread
+Evidencia
+
+```json
+{
+  "acciones_sin_yahoo": 518
+}
+```
+Commit fcef52a (dirty True)

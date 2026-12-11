@@ -1,0 +1,282 @@
+{
+ "wvega2_t_zspline": {
+  "vencimientos": 510,
+  "dif_rel": 0.0007190399061945962,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.6329694174674,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08360369095938727,
+  "wins_b": 198,
+  "losses_b": 312,
+  "ties": 0,
+  "mean_diff": {
+   "point": -0.25949608454094336,
+   "low": -0.478798282249554,
+   "high": -0.06368057867331989
+  },
+  "median_diff": {
+   "point": -6.178773829387251e-05,
+   "low": -8.146330343801853e-05,
+   "high": -3.41487306872845e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": -2.4843840704637237,
+   "p_value": 0.013298022837510352,
+   "n": 510,
+   "effect": -0.11001037571006833,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 53637.0,
+   "p_value": 0.0005433170356824399,
+   "n": 510,
+   "effect": -0.17674686312881316,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 198.0,
+   "p_value": 5.067628147775635e-07,
+   "n": 510,
+   "effect": 0.38823529411764707,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": -0.25949608454094336,
+   "p_value": 0.01058989410105899,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.2926280212674208
+ },
+ "wvega3_t_bd_zspline": {
+  "vencimientos": 510,
+  "dif_rel": 0.0010200374232082199,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.52434168144237,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.0835544674111483,
+  "wins_b": 212,
+  "losses_b": 298,
+  "ties": 0,
+  "mean_diff": {
+   "point": -0.3681238205660285,
+   "low": -0.615433154590785,
+   "high": -0.16546859955034432
+  },
+  "median_diff": {
+   "point": -4.395422642690817e-05,
+   "low": -6.553172520190088e-05,
+   "high": -1.895784011509224e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": -3.308987377710702,
+   "p_value": 0.0010026465568286449,
+   "n": 510,
+   "effect": -0.14652442388824416,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 54395.0,
+   "p_value": 0.0012344912785741933,
+   "n": 510,
+   "effect": -0.165112620390622,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 212.0,
+   "p_value": 0.00016191629550984412,
+   "n": 510,
+   "effect": 0.41568627450980394,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": -0.3681238205660285,
+   "p_value": 0.0003099969000309997,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.3116754875162366
+ },
+ "wvega4_bd": {
+  "vencimientos": 510,
+  "dif_rel": 0.0006246387571986478,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.66703808087476,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08367106732525337,
+  "wins_b": 213,
+  "losses_b": 297,
+  "ties": 0,
+  "mean_diff": {
+   "point": -0.2254274211335743,
+   "low": -0.5874497704935459,
+   "high": 0.08352059733534022
+  },
+  "median_diff": {
+   "point": -3.5816102939594224e-05,
+   "low": -5.752019653043692e-05,
+   "high": -1.6067887511792682e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": -1.3503253522801055,
+   "p_value": 0.1775117267632203,
+   "n": 510,
+   "effect": -0.05979341161507172,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 59343.0,
+   "p_value": 0.08102646424684473,
+   "n": 510,
+   "effect": -0.08916772188327386,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 213.0,
+   "p_value": 0.00023060848518477816,
+   "n": 510,
+   "effect": 0.4176470588235294,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": -0.2254274211335743,
+   "p_value": 0.1822681773182268,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.4677051569377201
+ },
+ "wvega4_t_bd_zspline": {
+  "vencimientos": 510,
+  "dif_rel": 0.001064891422447034,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.50815421106944,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08365120238097107,
+  "wins_b": 222,
+  "losses_b": 288,
+  "ties": 0,
+  "mean_diff": {
+   "point": -0.3843112909389266,
+   "low": -0.6800107908649348,
+   "high": -0.16022610891604103
+  },
+  "median_diff": {
+   "point": -2.9948773874940006e-05,
+   "low": -5.395761738455736e-05,
+   "high": -4.708292821092267e-06
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": -2.9990610417001733,
+   "p_value": 0.0028406685321060556,
+   "n": 510,
+   "effect": -0.13280065505865288,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 56831.0,
+   "p_value": 0.012447845270225018,
+   "n": 510,
+   "effect": -0.12772341813437704,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 222.0,
+   "p_value": 0.003955437301243547,
+   "n": 510,
+   "effect": 0.43529411764705883,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": -0.3843112909389266,
+   "p_value": 0.001029989700102999,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.35900597449594984
+ }
+}

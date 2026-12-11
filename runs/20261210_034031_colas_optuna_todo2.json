@@ -1,0 +1,42 @@
+{
+  "name": "colas_optuna_todo2",
+  "started": "2026-12-10T03:40:31",
+  "status": "ok",
+  "duration_s": 1710.57,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "optuna": "5.1.0"
+    }
+  },
+  "params": {
+    "estudio": "todo2",
+    "trials": 60,
+    "sub": 0.25,
+    "modelos": [
+      "wvega3",
+      "wvega2"
+    ]
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {},
+  "timings_s": {},
+  "metrics": {
+    "mejor_valor": 0.018906846064965194,
+    "mejor_cfg": "{\"modelo\": \"wvega3\", \"src\": \"oof\", \"layer\": {\"dist\": \"t\", \"nu\": 15.650609081357498, \"tiempo\": \"bd\", \"factor\": {\"var\": \"z\", \"kind\": \"spline\", \"n\": 5, \"plazo\": 2, \"shrink\": 0.625163788575018}, \"factor_fit\": \"ratio\"}}",
+    "n_trials": 60
+  },
+  "notes": ""
+}

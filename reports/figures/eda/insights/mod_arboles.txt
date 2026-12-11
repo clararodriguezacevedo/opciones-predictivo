@@ -1,0 +1,44 @@
+### res_bs
+
+```
+|--- log_hv <= -0.1877
+|   |--- log_atm_hv_prev <= 0.0511
+|   |   |--- log_hv <= -0.7245
+|   |   |   |--- value: [-0.0013]
+|   |   |--- log_hv >  -0.7245
+|   |   |   |--- value: [-0.0126]
+|   |--- log_atm_hv_prev >  0.0511
+|   |   |--- es_call <= 0.5000
+|   |   |   |--- value: [0.0010]
+|   |   |--- es_call >  0.5000
+|   |   |   |--- value: [0.0100]
+|--- log_hv >  -0.1877
+|   |--- value: [-0.0430]
+```
+
+### res_m
+
+```
+|--- es_call <= 0.5000
+|   |--- frec_saltos <= 0.0241
+|   |   |--- dias_desde_reporte <= 65.5000
+|   |   |   |--- value: [0.0041]
+|   |   |--- dias_desde_reporte >  65.5000
+|   |   |   |--- value: [-0.0058]
+|   |--- frec_saltos >  0.0241
+|   |   |--- log_atm_prev <= -0.6361
+|   |   |   |--- value: [-0.0235]
+|   |   |--- log_atm_prev >  -0.6361
+|   |   |   |--- value: [-0.0515]
+|--- es_call >  0.5000
+|   |--- frec_saltos <= 0.0243
+|   |   |--- log_dolar_vol <= 18.6098
+|   |   |   |--- value: [-0.0088]
+|   |   |--- log_dolar_vol >  18.6098
+|   |   |   |--- value: [-0.0010]
+|   |--- frec_saltos >  0.0243
+|   |   |--- log_atm_prev <= -0.6572
+|   |   |   |--- value: [0.0150]
+|   |   |--- log_atm_prev >  -0.6572
+|   |   |   |--- value: [0.0390]
+```

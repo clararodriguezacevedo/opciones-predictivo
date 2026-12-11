@@ -1,0 +1,49 @@
+{
+  "name": "pres_figuras",
+  "started": "2026-12-08T22:10:54",
+  "status": "ok",
+  "duration_s": 0.987,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "figuras": [
+      "f_dataset",
+      "f_fuentes",
+      "f_sonrisa"
+    ],
+    "dpi": 200,
+    "tamano": [
+      13.333,
+      7.5
+    ]
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "archivos": [
+      "p03_dataset.png",
+      "p04_fuentes.png",
+      "p05_sonrisa.png"
+    ]
+  },
+  "timings_s": {
+    "f_dataset": 0.335,
+    "f_fuentes": 0.287,
+    "f_sonrisa": 0.365
+  },
+  "metrics": {},
+  "notes": "figuras de la presentacion, leen reports/figures/presentacion/datos"
+}

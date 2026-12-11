@@ -1,0 +1,93 @@
+{
+  "name": "build_features_superficie",
+  "started": "2026-12-08T22:09:19",
+  "status": "ok",
+  "duration_s": 80.333,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "etapa": "superficie",
+    "desde": null,
+    "hasta": null,
+    "universo": {
+      "dte_min": 7,
+      "dte_max": 60,
+      "abs_log_moneyness_max": 0.3,
+      "mid_min": 0.1,
+      "tol_intrinseco": 0.005
+    },
+    "reportes": {
+      "caida": -0.16251892949777494,
+      "gap_max": 4,
+      "rebote_max": 0.5,
+      "sep_min": 30,
+      "ciclo": 91,
+      "tolerancia": 10
+    },
+    "tolerancia_dias_prev": 14
+  },
+  "features": [
+    "log_moneyness",
+    "otm",
+    "mny_hv",
+    "mny_std_prev",
+    "T",
+    "es_call",
+    "log_hv",
+    "log_iv_prev",
+    "log_iv_hv_prev",
+    "log_iv_atm_prev",
+    "log_ivatm_hv_prev",
+    "sonrisa_prev",
+    "skew_prev",
+    "curv_prev",
+    "pend_plazo_prev",
+    "dias_cot_prev",
+    "spread_atm_prev",
+    "frac_bid0_prev",
+    "log_n_cadena_prev",
+    "frec_saltos_prev",
+    "volvol_prev",
+    "rev_iv_prev",
+    "log_spot",
+    "dias_desde_reporte_prev",
+    "dias_hasta_reporte_prev",
+    "reporte_en_plazo_prev",
+    "log_vix",
+    "pend_vix",
+    "tasa_3m"
+  ],
+  "n_features": 29,
+  "data": {
+    "filas": 1937871,
+    "acciones": 2348
+  },
+  "timings_s": {
+    "historia": 1.647
+  },
+  "metrics": {
+    "faltante_iv_atm": 0.08082581348294081,
+    "faltante_skew": 0.0695820310020636,
+    "faltante_curv": 0.22071851015882893,
+    "faltante_pend_plazo": 0.2012698471673295,
+    "faltante_spread_atm": 0.09863298434209501,
+    "faltante_frac_bid0": 0.0,
+    "faltante_n_cadena": 0.0,
+    "faltante_rev_iv": 0.1120946647119442,
+    "faltante_volvol": 0.0496864858393567
+  },
+  "notes": ""
+}

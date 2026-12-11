@@ -7,11 +7,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+import pandas as pd  # noqa: E402
+
 from opciones import data, leakage, paths  # noqa: E402
 
 CODE_DIRS = ("src", "scripts")
 # targets.py construye el target y mira el futuro a proposito (precio al vencimiento)
 SHIFT_EXEMPT = ("leakage.py", "targets.py")
+# plazo maximo del universo de modelado, el hueco de la particion no puede ser menor
+MAX_DTE = 60
 
 
 def audit_features_config() -> list[leakage.Issue]:
@@ -22,25 +26,35 @@ def audit_features_config() -> list[leakage.Issue]:
 
 
 def audit_split() -> list[leakage.Issue]:
+    # particion temporal, revisa la config y aplica data.fold_masks a los pares fecha y vencimiento del universo
     try:
         split = data.load_split()
-        dates = data.load_split_dates()
-    except ValueError as e:
+    except (ValueError, TypeError) as e:
         return [leakage.Issue("split", "error", str(e))]
     if split is None:
-        return [leakage.Issue("split", "warning", "todavia no hay artifacts/split.csv")]
+        return [leakage.Issue("split", "warning", "todavia no hay config/split.json")]
     issues = []
-    if dates is None:
-        issues.append(leakage.Issue("split", "error", "hay split.csv pero falta config/split.json con el corte temporal"))
-    dup = split["act_symbol"].duplicated()
-    if dup.any():
-        issues.append(leakage.Issue("split", "error", f"{dup.sum()} acciones repetidas en split.csv"))
-    tr = split.loc[split["split"] == "train", "act_symbol"]
-    te = split.loc[split["split"] == "test", "act_symbol"]
-    issues += leakage.check_group_disjoint(tr, te)
-    if "fold" in split.columns:
-        trs = split[split["split"] == "train"]
-        issues += leakage.check_folds_disjoint(trs["act_symbol"], trs["fold"])
+    test = pd.Timestamp(split.test_start)
+    prev_end = None
+    for f in split.folds:
+        s, e = pd.Timestamp(f.valid_start), pd.Timestamp(f.valid_end)
+        if e < s or e >= test:
+            issues.append(leakage.Issue("split", "error", f"fold {f.name} con fechas invalidas o dentro del test"))
+        if prev_end is not None and s <= prev_end:
+            issues.append(leakage.Issue("split", "error", f"fold {f.name} se superpone con el anterior"))
+        prev_end = e
+    if split.gap_days < MAX_DTE:
+        issues.append(leakage.Issue("split", "error", f"gap_days {split.gap_days} menor al plazo maximo {MAX_DTE}"))
+    pairs = data.load_date_expirations()
+    if pairs is None:
+        issues.append(leakage.Issue("split", "warning", "todavia no hay artifacts/fechas_vencimientos.csv"))
+        return issues
+    if (pairs["expiration"] - pairs["date"]).dt.days.max() > MAX_DTE:
+        issues.append(leakage.Issue("split", "error", f"hay filas del universo con plazo mayor a {MAX_DTE} dias"))
+    masks = data.fold_masks(pairs["date"], pairs["expiration"], split)
+    starts = {f.name: f.valid_start for f in split.folds} | {"final": split.test_start}
+    issues += leakage.check_fold_masks(pairs["date"], pairs["expiration"], masks, starts, split.gap_days,
+                                       split.test_start)
     return issues
 
 

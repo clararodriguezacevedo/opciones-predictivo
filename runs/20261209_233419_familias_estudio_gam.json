@@ -1,0 +1,95 @@
+{
+  "name": "familias_estudio_gam",
+  "started": "2026-12-09T23:34:19",
+  "status": "ok",
+  "duration_s": 9038.141,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "optuna": "5.1.0"
+    }
+  },
+  "params": {
+    "fam": "gam",
+    "minutos": 150.0,
+    "folds": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6"
+    ],
+    "valida": "u < 0.25",
+    "base": "iv",
+    "cola": "pooled"
+  },
+  "features": [
+    "log_moneyness",
+    "otm",
+    "mny_hv",
+    "mny_std_prev",
+    "T",
+    "es_call",
+    "log_hv",
+    "log_iv_prev",
+    "log_iv_hv_prev",
+    "log_iv_atm_prev",
+    "log_ivatm_hv_prev",
+    "sonrisa_prev",
+    "skew_prev",
+    "curv_prev",
+    "pend_plazo_prev",
+    "dias_cot_prev",
+    "spread_atm_prev",
+    "frac_bid0_prev",
+    "log_n_cadena_prev",
+    "frec_saltos_prev",
+    "volvol_prev",
+    "rev_iv_prev",
+    "log_spot",
+    "dias_desde_reporte_prev",
+    "dias_hasta_reporte_prev",
+    "reporte_en_plazo_prev",
+    "enc_mid_12m_prev",
+    "skew_rel_prev",
+    "log_mid_s_prev",
+    "otm_x_iv_hv_prev"
+  ],
+  "n_features": 30,
+  "data": {},
+  "timings_s": {},
+  "metrics": {
+    "trials": 45,
+    "completos": 18,
+    "mejor": 0.01715351288457323,
+    "mejor_params": {
+      "transform": "none",
+      "knots": "uniform",
+      "n_knots": 12,
+      "degree": 1,
+      "alpha": 64395.92122964823,
+      "penal": "diff2",
+      "par_mny_T": true,
+      "par_ivhv_otm": false,
+      "par_rep_T": true,
+      "par_call_mny": true,
+      "par_hv_T": false,
+      "n_knots_int": 7,
+      "poly": true,
+      "extrapolation": "constant"
+    }
+  },
+  "notes": ""
+}

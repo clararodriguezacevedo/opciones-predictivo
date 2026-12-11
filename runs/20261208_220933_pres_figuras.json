@@ -1,0 +1,85 @@
+{
+  "name": "pres_figuras",
+  "started": "2026-12-08T22:09:33",
+  "status": "ok",
+  "duration_s": 9.783,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "figuras": [
+      "f_opcion",
+      "f_cadena",
+      "f_dataset",
+      "f_fuentes",
+      "f_sonrisa",
+      "f_loteria",
+      "f_calibracion",
+      "f_prima",
+      "f_reporte",
+      "f_famosos",
+      "f_evaluacion",
+      "f_ruido",
+      "f_supervivencia",
+      "f_pago_vs_precio",
+      "f_leakage"
+    ],
+    "dpi": 200,
+    "tamano": [
+      13.333,
+      7.5
+    ]
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "archivos": [
+      "p01_que_es_una_opcion.png",
+      "p02_cadena.png",
+      "p03_dataset.png",
+      "p04_fuentes.png",
+      "p05_sonrisa.png",
+      "p06_loteria.png",
+      "p07_calibracion.png",
+      "p08_prima_tiempo.png",
+      "p09_reportes.png",
+      "p10_casos_famosos.png",
+      "p11_evaluacion.png",
+      "p12_ruido.png",
+      "a1_supervivencia.png",
+      "a2_pago_vs_precio.png",
+      "a3_leakage.png"
+    ]
+  },
+  "timings_s": {
+    "f_opcion": 0.352,
+    "f_cadena": 0.335,
+    "f_dataset": 0.373,
+    "f_fuentes": 0.35,
+    "f_sonrisa": 0.711,
+    "f_loteria": 0.834,
+    "f_calibracion": 1.086,
+    "f_prima": 0.716,
+    "f_reporte": 0.682,
+    "f_famosos": 0.783,
+    "f_evaluacion": 0.6,
+    "f_ruido": 0.537,
+    "f_supervivencia": 0.694,
+    "f_pago_vs_precio": 1.274,
+    "f_leakage": 0.454
+  },
+  "metrics": {},
+  "notes": "figuras de la presentacion, leen reports/figures/presentacion/datos"
+}

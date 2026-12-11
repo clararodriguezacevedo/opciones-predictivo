@@ -1,0 +1,5 @@
+{
+  "estado": "provisorio, mejor de la busqueda en f1 a f6 (validacion u < 0.25), falta la confirmacion en 7 folds",
+  "hgb": {"familia": "hgb", "w": 1.0, "cola": "6", "alpha": 0.4752, "learning_rate": 0.0566, "es": "perdida", "max_iter": 252, "mono": "ninguna", "inter": "contrato_vs_accion", "loss": "quantile", "quantile": 0.5, "max_leaf_nodes": 22, "max_depth": 2, "min_samples_leaf": 2012, "l2_regularization": 11.7863, "max_features": 0.3463, "max_bins": 63},
+  "xgb": {"familia": "xgb", "w": 1.0, "cola": "6", "alpha": 0.5, "learning_rate": 0.06, "es": "perdida", "max_iter": 400, "mono": "ninguna", "inter": "contrato_vs_accion", "objective": "reg:absoluteerror", "grow_policy": "depthwise", "max_depth": 3, "min_child_weight": 100.0, "subsample": 0.8, "colsample_bytree": 0.35, "colsample_bylevel": 1.0, "lambda": 10.0, "alpha_l1": 0.0001, "gamma": 0.0, "max_bins": 64}
+}

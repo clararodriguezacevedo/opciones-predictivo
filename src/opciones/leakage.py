@@ -110,6 +110,41 @@ def check_temporal_split(train_dates, test_dates, gap_days: int = 0) -> list[Iss
     return []
 
 
+def check_fold_masks(dates, expirations, masks: dict, starts: dict, gap_days: int,
+                     test_start=None) -> list[Issue]:
+    # masks {fold: (train, evalua)} y starts {fold: inicio de evalua}
+    # el pago de train no puede mirar el periodo evaluado, ningun vencimiento de train en o despues del inicio
+    # y entre la ultima cotizacion de train y el inicio tiene que haber gap_days
+    d = pd.to_datetime(pd.Series(dates)).to_numpy("datetime64[ns]")
+    e = pd.to_datetime(pd.Series(expirations)).to_numpy("datetime64[ns]")
+    issues = []
+    for name, (tr, ev) in masks.items():
+        tr, ev = np.asarray(tr, dtype=bool), np.asarray(ev, dtype=bool)
+        start = np.datetime64(pd.Timestamp(starts[name]), "ns")
+        if (tr & ev).any():
+            issues.append(Issue("temporal_folds", "error", f"{name} tiene {int((tr & ev).sum())} filas en train y evaluacion"))
+        if not tr.any() or not ev.any():
+            issues.append(Issue("temporal_folds", "warning", f"{name} tiene train o evaluacion vacio"))
+            continue
+        late = tr & (e >= start)
+        if late.any():
+            issues.append(Issue("temporal_folds", "error",
+                                f"{name} tiene {int(late.sum())} vencimientos de train en o despues de {str(start)[:10]}"))
+        limit = start - np.timedelta64(gap_days, "D")
+        if d[tr].max() > limit:
+            issues.append(Issue("temporal_folds", "error",
+                                f"{name} train llega a {str(d[tr].max())[:10]}, el limite con gap es {str(limit)[:10]}"))
+        if d[ev].min() < start:
+            issues.append(Issue("temporal_folds", "error", f"{name} evalua cotizaciones anteriores a su inicio"))
+        if test_start is not None and name != "final":
+            ts = np.datetime64(pd.Timestamp(test_start), "ns")
+            peek = ev & (e >= ts)
+            if peek.any():
+                issues.append(Issue("temporal_folds", "error",
+                                    f"{name} valida con {int(peek.sum())} vencimientos dentro del test"))
+    return issues
+
+
 # 3 features que son proxies del target
 
 def _spearman_columns(X: pd.DataFrame, y) -> pd.Series:

@@ -1,0 +1,117 @@
+{
+  "name": "pres_datos",
+  "started": "2026-12-08T22:05:44",
+  "status": "ok",
+  "duration_s": 24.323,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "universo": {
+      "dte": [
+        7,
+        60
+      ],
+      "otm": 0.3,
+      "mid": 0.1
+    },
+    "n_boot": 1000,
+    "seed": 42
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "muestra_filas": 4782770,
+    "universo_muestra": 3333505,
+    "fingerprint": "bb2fac9fee312865"
+  },
+  "timings_s": {
+    "cobertura": 6.052,
+    "supervivencia": 1.672,
+    "sonrisa": 0.144,
+    "loteria": 0.757,
+    "muestra": 2.384,
+    "calibracion": 5.126,
+    "prima_tiempo": 0.84,
+    "ruido": 3.876,
+    "pago_vs_precio": 1.117,
+    "reportes": 2.07,
+    "famosos": 0.283
+  },
+  "metrics": {
+    "filas_cadena": 124441546,
+    "filas_panel": 122868557,
+    "filas_universo": 83685526,
+    "acciones_vol_history": 2355,
+    "filas_yahoo": 3913915,
+    "acciones_yahoo": 1890,
+    "primera_fecha": "2019-02-09",
+    "ultima_fecha": "2026-12-04",
+    "acciones": 2355,
+    "desaparecen": 814,
+    "sin_yahoo": 465,
+    "sin_yahoo_y_desaparecen": 465,
+    "iv_mediana_desaparecen": 0.46355,
+    "iv_mediana_siguen": 0.36110000000000003,
+    "hv_mediana_desaparecen": 0.38770000000000004,
+    "hv_mediana_siguen": 0.31505,
+    "fechas_mediana_desaparecen": 385.0,
+    "fechas_mediana_siguen": 1293.0,
+    "sonrisa_simbolo": "AAPL",
+    "sonrisa_fecha": "2025-09-10",
+    "sonrisa_venc": "2025-10-10",
+    "sonrisa_strikes": 22,
+    "sonrisa_spot": 226.7899932861328,
+    "sonrisa_hv": 0.29499998688697815,
+    "sonrisa_rv": 0.2524980902671814,
+    "sonrisa_iv_min": 0.2246008813381195,
+    "sonrisa_iv_max": 0.5113274455070496,
+    "loteria_ratio_mid_total": [
+      1.0278055060631686,
+      1.0180794049124575,
+      1.0372074797719772
+    ],
+    "loteria_ratio_bs_total": [
+      1.0014773218014832,
+      0.9878951722568596,
+      1.0137463312366175
+    ],
+    "loteria_filas": 99390755.0,
+    "prima_frac_fechas_iv_mayor": 0.8310708898944194,
+    "prima_fechas": 1326,
+    "prima_dif_mediana_puntos": 4.1993727684021,
+    "prima_frac_contratos_iv_mayor": 0.7754584140719524,
+    "prima_meses_rv_mayor": 12,
+    "prima_meses": 94,
+    "ruido_filas": 3333505,
+    "ruido_sim_contratos": 300000,
+    "r2_BS con HV": 0.4799793081178001,
+    "r2_mercado": 0.4888270800801514,
+    "r2_oraculo con vol futura": 0.5125304787341659,
+    "r2_techo simulado": 0.503398795727775,
+    "ruido_frac_ceros": 0.42147319413050227,
+    "bs_iv_propia_error_mediano": 1.9432003915702299e-07,
+    "reportes_eventos_total": 35191,
+    "reportes_eventos_camino": 8968,
+    "reportes_suba_previa": 0.20142154468613893,
+    "reportes_caida_dia": -0.24580238071960625,
+    "gme_spot": 17.25,
+    "gme_st": 325.0,
+    "gme_calls": 18,
+    "gme_costo_total": 54.26,
+    "gme_pago_total": 5554.5
+  },
+  "notes": "tablas de las figuras de la presentacion, muestra 4% de senal_base y base completa agregada"
+}

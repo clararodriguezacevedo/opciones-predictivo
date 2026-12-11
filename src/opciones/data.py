@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 from dataclasses import asdict, dataclass, field
 
+import numpy as np
 import pandas as pd
 
 from opciones import paths
@@ -75,42 +76,80 @@ def save_feature_config(cfg: FeatureConfig) -> None:
     paths.FEATURES_FILE.write_text(json.dumps(asdict(cfg), indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-# particion, una fila por accion con split train o test y fold opcional
-# el corte temporal va aparte en config/split.json con la fecha de inicio de test
+# particion temporal, config/split.json con test_start, gap_days y los folds de validacion walk forward
+# cada fold entrena con las cotizaciones hasta valid_start - gap_days cuyo vencimiento es anterior a valid_start
+# y valida con las cotizaciones entre valid_start y valid_end cuyo vencimiento es anterior a test_start
 
-SPLIT_COLUMNS = ("act_symbol", "split")
-SPLIT_VALUES = ("train", "test")
-SPLIT_DATES_FILE = paths.CONFIG / "split.json"
+SPLIT_CONFIG = paths.CONFIG / "split.json"
+# pares fecha y vencimiento del universo con su cantidad de filas, lo escribe build_features y lo lee la auditoria
+DATE_EXP_FILE = paths.ARTIFACTS / "fechas_vencimientos.csv"
 
 
-def _validate_split(df: pd.DataFrame) -> pd.DataFrame:
-    missing = set(SPLIT_COLUMNS) - set(df.columns)
+@dataclass
+class Fold:
+    name: str
+    valid_start: str
+    valid_end: str
+
+
+@dataclass
+class TemporalSplit:
+    test_start: str
+    gap_days: int
+    folds: list[Fold]
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+    def train_end(self, start) -> pd.Timestamp:
+        return pd.Timestamp(start) - pd.Timedelta(days=self.gap_days)
+
+
+def load_split() -> TemporalSplit | None:
+    if not SPLIT_CONFIG.exists():
+        return None
+    raw = json.loads(SPLIT_CONFIG.read_text(encoding="utf-8"))
+    missing = {"test_start", "gap_days", "folds"} - set(raw)
     if missing:
-        raise ValueError(f"al split le faltan columnas {sorted(missing)}")
-    bad = set(df["split"]) - set(SPLIT_VALUES)
-    if bad:
-        raise ValueError(f"valores de split invalidos {sorted(bad)}")
-    return df
+        raise ValueError(f"a config/split.json le faltan {sorted(missing)}")
+    return TemporalSplit(raw["test_start"], int(raw["gap_days"]), [Fold(**f) for f in raw["folds"]])
 
 
-def load_split() -> pd.DataFrame | None:
-    if not paths.SPLIT_FILE.exists():
+def save_split(split: TemporalSplit) -> None:
+    SPLIT_CONFIG.parent.mkdir(parents=True, exist_ok=True)
+    SPLIT_CONFIG.write_text(json.dumps(split.to_dict(), indent=2), encoding="utf-8")
+
+
+def fold_masks(dates, expirations, split: TemporalSplit | None = None,
+               include_final: bool = True) -> dict[str, tuple[np.ndarray, np.ndarray]]:
+    # {fold: (train, valida)} y "final": (train, test), mascaras booleanas sobre las filas
+    split = split or load_split()
+    if split is None:
+        raise FileNotFoundError("falta config/split.json")
+    d = pd.to_datetime(pd.Series(dates)).to_numpy("datetime64[ns]")
+    e = pd.to_datetime(pd.Series(expirations)).to_numpy("datetime64[ns]")
+    test = np.datetime64(pd.Timestamp(split.test_start), "ns")
+    out = {}
+    for f in split.folds:
+        start = np.datetime64(pd.Timestamp(f.valid_start), "ns")
+        end = np.datetime64(pd.Timestamp(f.valid_end), "ns")
+        train = (d <= np.datetime64(split.train_end(start), "ns")) & (e < start)
+        valid = (d >= start) & (d <= end) & (e < test)
+        out[f.name] = (train, valid)
+    if include_final:
+        out["final"] = ((d <= np.datetime64(split.train_end(test), "ns")) & (e < test), d >= test)
+    return out
+
+
+def save_date_expirations(df: pd.DataFrame) -> None:
+    paths.ARTIFACTS.mkdir(parents=True, exist_ok=True)
+    df.to_csv(DATE_EXP_FILE, index=False)
+
+
+def load_date_expirations() -> pd.DataFrame | None:
+    if not DATE_EXP_FILE.exists():
         return None
-    return _validate_split(pd.read_csv(paths.SPLIT_FILE, keep_default_na=False))
-
-
-def save_split(df: pd.DataFrame, test_start: str, gap_days: int) -> None:
-    _validate_split(df)
-    paths.SPLIT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    df.to_csv(paths.SPLIT_FILE, index=False)
-    SPLIT_DATES_FILE.write_text(json.dumps({"test_start": test_start, "gap_days": gap_days}, indent=2),
-                                encoding="utf-8")
-
-
-def load_split_dates() -> dict | None:
-    if not SPLIT_DATES_FILE.exists():
-        return None
-    return json.loads(SPLIT_DATES_FILE.read_text(encoding="utf-8"))
+    return pd.read_csv(DATE_EXP_FILE, parse_dates=["date", "expiration"])
 
 
 # panel con el target, una fila por contrato y fecha, particionado por anio y un archivo por mes
@@ -149,3 +188,45 @@ def save_spot(df: pd.DataFrame) -> None:
 def load_spot(symbols=None) -> pd.DataFrame:
     filters = [("act_symbol", "in", list(symbols))] if symbols is not None else None
     return pd.read_parquet(_require(SPOT_FILE), filters=filters)
+
+
+# tabla de modelado, una fila por contrato y fecha del universo con features, target y rivales
+# mismo esquema de carpetas que el panel, los archivos con guion bajo (superficie, muestra) no entran en load_features
+
+FEATURES_DIR = paths.PROCESSED / "features"
+SURFACE_FILE = FEATURES_DIR / "_superficie.parquet"
+
+
+def save_features(df: pd.DataFrame, year: int, month: int) -> None:
+    out = FEATURES_DIR / f"year={year}"
+    out.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(out / f"{year}-{month:02d}.parquet", index=False, compression="zstd")
+
+
+def feature_files() -> list:
+    return sorted(FEATURES_DIR.glob("year=*/*.parquet"))
+
+
+def load_features(start=None, end=None, columns=None, filters=None, sample: float | None = None) -> pd.DataFrame:
+    # sample f se queda con u < f, la muestra reproducible y anidada de features.sample_u
+    f = list(filters or [])
+    if start is not None:
+        f.append(("date", ">=", pd.Timestamp(start)))
+    if end is not None:
+        f.append(("date", "<=", pd.Timestamp(end)))
+    if sample is not None:
+        f.append(("u", "<", float(sample)))
+    if columns is not None:
+        columns = list(dict.fromkeys(["date", "act_symbol", "expiration", *columns]))
+    _require(FEATURES_DIR)
+    df = pd.read_parquet(FEATURES_DIR, columns=columns, filters=f or None)
+    return df.drop(columns=["year"], errors="ignore")
+
+
+def save_surface(df: pd.DataFrame) -> None:
+    FEATURES_DIR.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(SURFACE_FILE, index=False, compression="zstd")
+
+
+def load_surface() -> pd.DataFrame:
+    return pd.read_parquet(_require(SURFACE_FILE))

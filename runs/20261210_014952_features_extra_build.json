@@ -1,0 +1,69 @@
+{
+  "name": "features_extra_build",
+  "started": "2026-12-10T01:49:52",
+  "status": "ok",
+  "duration_s": 415.184,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "optuna": "5.1.0"
+    }
+  },
+  "params": {
+    "lead_days": 7,
+    "tag": "_lead7"
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "f1_train": 1000087,
+    "f1_valida": 4373883,
+    "f2_train": 999796,
+    "f2_valida": 4680142,
+    "f3_train": 999802,
+    "f3_valida": 4215592,
+    "f4_train": 999267,
+    "f4_valida": 4574062,
+    "f5_train": 998930,
+    "f5_valida": 4643008,
+    "f6_train": 998551,
+    "f6_valida": 6040092,
+    "f7_train": 998262,
+    "f7_valida": 4750814
+  },
+  "timings_s": {
+    "contexto": 51.684,
+    "f1_train": 13.175,
+    "f1_valida": 35.714,
+    "f2_train": 13.704,
+    "f2_valida": 38.292,
+    "f3_train": 12.929,
+    "f3_valida": 33.97,
+    "f4_train": 12.726,
+    "f4_valida": 38.357,
+    "f5_train": 12.584,
+    "f5_valida": 38.166,
+    "f6_train": 12.518,
+    "f6_valida": 47.553,
+    "f7_train": 12.641,
+    "f7_valida": 37.563
+  },
+  "metrics": {
+    "garch": {
+      "alfa": 0.15,
+      "beta": 0.82
+    }
+  },
+  "notes": ""
+}

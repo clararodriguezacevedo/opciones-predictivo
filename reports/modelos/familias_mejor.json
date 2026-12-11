@@ -1,0 +1,8 @@
+{
+  "comun": {"target": "log(rv_hasta_venc / base)", "base": "iv", "cola": "pooled", "features": "bl.feature_list(sin_mercado=True)",
+            "train": "cache de seleccion, 1 M filas por fold", "reconstruir": "sel_familias.build(fam, params, final=True)"},
+  "gam": {"fam": "gam", "params": {"transform": "none", "knots": "uniform", "n_knots": 12, "degree": 1, "alpha": 64395.92122964823,
+          "penal": "diff2", "par_mny_T": true, "par_ivhv_otm": false, "par_rep_T": true, "par_call_mny": true, "par_hv_T": false,
+          "n_knots_int": 7, "poly": true, "extrapolation": "constant"},
+          "media_f1_f6": 0.0175, "f7": 0.0152}
+}

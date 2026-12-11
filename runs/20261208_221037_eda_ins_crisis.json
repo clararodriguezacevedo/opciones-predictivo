@@ -1,0 +1,62 @@
+{
+  "name": "eda_ins_crisis",
+  "started": "2026-12-08T22:10:37",
+  "status": "ok",
+  "duration_s": 11.223,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "episodios": {
+      "COVID 2020": [
+        "2020-02-20",
+        "2020-03-23"
+      ],
+      "bajista 2022": [
+        "2022-01-03",
+        "2022-10-12"
+      ],
+      "aranceles 2025": [
+        "2025-04-02",
+        "2025-04-21"
+      ]
+    },
+    "corte_vencimiento": "2025-06-30"
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {},
+  "timings_s": {
+    "cargar": 0.734,
+    "fases": 8.434,
+    "rezago_hv": 0.209,
+    "figura": 1.845
+  },
+  "metrics": {
+    "COVID 2020_antes_mejora": 0.027843570026605535,
+    "COVID 2020_durante_mejora": 0.019960307630528695,
+    "COVID 2020_despues 0 a 30_mejora": 0.2447694810476655,
+    "COVID 2020_despues 30 a 90_mejora": 0.09531043390619498,
+    "bajista 2022_antes_mejora": -0.006249763245714801,
+    "bajista 2022_durante_mejora": -0.0001796178211961319,
+    "bajista 2022_despues 0 a 30_mejora": 0.014055715199894459,
+    "bajista 2022_despues 30 a 90_mejora": 0.027273921479532226,
+    "aranceles 2025_antes_mejora": -0.00391029348679206,
+    "aranceles 2025_durante_mejora": 0.008369954775748867,
+    "aranceles 2025_despues 0 a 30_mejora": 0.05169530703449954,
+    "aranceles 2025_despues 30 a 90_mejora": -0.03919523645022305
+  },
+  "notes": ""
+}

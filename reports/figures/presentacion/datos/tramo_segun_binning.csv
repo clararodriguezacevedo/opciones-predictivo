@@ -1,0 +1,5 @@
+tramo,call_put,n,r_mid,r_bs
+z_hv mayor a 2,Call,66455,3.1258,0.133144
+z_hv mayor a 2,Put,131239,3.0023,0.0750674
+otm mayor a 0.20,Call,63844,1.22283,0.970044
+otm mayor a 0.20,Put,104223,3.48274,1.56824

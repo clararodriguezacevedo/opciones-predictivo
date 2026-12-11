@@ -1,0 +1,183 @@
+{
+  "name": "colas_cache",
+  "started": "2026-12-09T23:57:47",
+  "status": "ok",
+  "duration_s": 5986.635,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "optuna": "5.1.0"
+    }
+  },
+  "params": {
+    "hgb": {
+      "max_iter": 200,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 1000
+    },
+    "n_oof": 3,
+    "modelos": {
+      "start": [
+        "iv",
+        "log",
+        null
+      ],
+      "wvega": [
+        "iv",
+        "log",
+        "vega"
+      ],
+      "wvega2": [
+        "iv",
+        "log",
+        "vega2"
+      ],
+      "var": [
+        "iv",
+        "var",
+        null
+      ],
+      "lin": [
+        "iv",
+        "lin",
+        null
+      ],
+      "hv": [
+        "hv",
+        "log",
+        null
+      ],
+      "blend": [
+        "blend",
+        "log",
+        null
+      ],
+      "bd": [
+        "iv",
+        "bd",
+        null
+      ],
+      "bd02": [
+        "iv",
+        "bd02",
+        null
+      ]
+    },
+    "folds": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7"
+    ]
+  },
+  "features": [
+    "log_moneyness",
+    "otm",
+    "mny_hv",
+    "mny_std_prev",
+    "T",
+    "es_call",
+    "log_hv",
+    "log_iv_prev",
+    "log_iv_hv_prev",
+    "log_iv_atm_prev",
+    "log_ivatm_hv_prev",
+    "sonrisa_prev",
+    "skew_prev",
+    "curv_prev",
+    "pend_plazo_prev",
+    "dias_cot_prev",
+    "spread_atm_prev",
+    "frac_bid0_prev",
+    "log_n_cadena_prev",
+    "frec_saltos_prev",
+    "volvol_prev",
+    "rev_iv_prev",
+    "log_spot",
+    "dias_desde_reporte_prev",
+    "dias_hasta_reporte_prev",
+    "reporte_en_plazo_prev",
+    "enc_mid_12m_prev",
+    "skew_rel_prev",
+    "log_mid_s_prev",
+    "otm_x_iv_hv_prev"
+  ],
+  "n_features": 30,
+  "data": {},
+  "timings_s": {
+    "f1_start": 43.465,
+    "f1_wvega": 96.838,
+    "f1_wvega2": 95.208,
+    "f1_var": 79.927,
+    "f1_lin": 79.886,
+    "f1_hv": 89.024,
+    "f1_blend": 92.07,
+    "f1_bd": 89.587,
+    "f1_bd02": 87.137,
+    "f2_wvega": 98.777,
+    "f2_wvega2": 93.478,
+    "f2_var": 83.978,
+    "f2_lin": 84.441,
+    "f2_hv": 90.616,
+    "f2_blend": 89.481,
+    "f2_bd": 89.524,
+    "f2_bd02": 89.014,
+    "f3_wvega": 98.096,
+    "f3_wvega2": 95.203,
+    "f3_var": 83.985,
+    "f3_lin": 81.81,
+    "f3_hv": 88.344,
+    "f3_blend": 90.737,
+    "f3_bd": 89.997,
+    "f3_bd02": 87.897,
+    "f4_wvega": 100.364,
+    "f4_wvega2": 96.242,
+    "f4_var": 84.206,
+    "f4_lin": 82.179,
+    "f4_hv": 89.679,
+    "f4_blend": 91.471,
+    "f4_bd": 93.46,
+    "f4_bd02": 93.635,
+    "f5_wvega": 106.667,
+    "f5_wvega2": 100.945,
+    "f5_var": 78.856,
+    "f5_lin": 86.396,
+    "f5_hv": 93.021,
+    "f5_blend": 93.354,
+    "f5_bd": 88.158,
+    "f5_bd02": 94.976,
+    "f6_wvega": 109.374,
+    "f6_wvega2": 102.536,
+    "f6_var": 90.729,
+    "f6_lin": 93.955,
+    "f6_hv": 96.316,
+    "f6_blend": 101.014,
+    "f6_bd": 98.667,
+    "f6_bd02": 96.436,
+    "f7_wvega": 105.918,
+    "f7_wvega2": 98.13,
+    "f7_var": 86.287,
+    "f7_lin": 88.521,
+    "f7_hv": 92.596,
+    "f7_blend": 94.158,
+    "f7_bd": 92.317,
+    "f7_bd02": 92.087
+  },
+  "metrics": {},
+  "notes": ""
+}

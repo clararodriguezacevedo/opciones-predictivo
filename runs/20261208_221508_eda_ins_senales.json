@@ -1,0 +1,50 @@
+{
+  "name": "eda_ins_senales",
+  "started": "2026-12-08T22:15:08",
+  "status": "ok",
+  "duration_s": 78.218,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "muestra": "4% semilla 42",
+    "corte": "2025-06-30"
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "filas": 2228227
+  },
+  "timings_s": {
+    "superficie": 17.368,
+    "microestructura": 4.695,
+    "call_put": 55.846
+  },
+  "metrics": {
+    "rho_pend_plazo_prev_res_m": 0.031614043328050054,
+    "rho_pend_plazo_prev_res_bs": 0.02606824987079466,
+    "rho_skew_prev_res_m": 0.020162469677734975,
+    "rho_skew_prev_res_bs": -0.022614142822653806,
+    "rho_skew_rel_hist_res_m": 0.007408526338012612,
+    "rho_skew_rel_hist_res_bs": -0.038818301788517966,
+    "estab_invertida": "6 de 7",
+    "estab_skew_extremo": "3 de 6",
+    "estab_skew_bajo": "4 de 6",
+    "ratio_mid": 1.0341573679175988,
+    "ratio_bid": 0.9123610451612781,
+    "ratio_ask": 1.1559536906739194
+  },
+  "notes": ""
+}

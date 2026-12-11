@@ -1,0 +1,702 @@
+{
+ "ref_bs": {
+  "vencimientos": 510,
+  "dif_rel": -0.0005292987478262567,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 361.0834854320984,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08423853306632804,
+  "wins_b": 212,
+  "losses_b": 298,
+  "ties": 0,
+  "mean_diff": {
+   "point": 0.19101993009012566,
+   "low": -0.10718432180189807,
+   "high": 0.5347471547446518
+  },
+  "median_diff": {
+   "point": -5.2020724323537516e-05,
+   "low": -7.093035292561308e-05,
+   "high": -3.0691567171677253e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": 1.1783454107023372,
+   "p_value": 0.23920951281853978,
+   "n": 510,
+   "effect": 0.052178011801292355,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 64135.0,
+   "p_value": 0.7599208586690678,
+   "n": 510,
+   "effect": 0.015617205786424159,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 212.0,
+   "p_value": 0.00016191629550984412,
+   "n": 510,
+   "effect": 0.41568627450980394,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": 0.19101993009012566,
+   "p_value": 0.24718752812471875,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.4541610699586757
+ },
+ "ref_pooled": {
+  "vencimientos": 510,
+  "dif_rel": -0.0001730027517252708,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.95490089161706,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08383363457962101,
+  "wins_b": 344,
+  "losses_b": 166,
+  "ties": 0,
+  "mean_diff": {
+   "point": 0.062435389608682536,
+   "low": -0.0026853065264757277,
+   "high": 0.13199821626069005
+  },
+  "median_diff": {
+   "point": 2.6474803680383275e-05,
+   "low": 1.9220483743435414e-05,
+   "high": 3.3260037817099024e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": 1.8450730318866053,
+   "p_value": 0.06560762154881714,
+   "n": 510,
+   "effect": 0.08170120709736862,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 46956.0,
+   "p_value": 4.6307406994882564e-08,
+   "n": 510,
+   "effect": 0.27929089443996774,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 344.0,
+   "p_value": 2.4007924942745312e-15,
+   "n": 510,
+   "effect": 0.6745098039215687,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": 0.062435389608682536,
+   "p_value": 0.06473935260647394,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.09480278644360955
+ },
+ "ref_bd": {
+  "vencimientos": 510,
+  "dif_rel": -3.5361899783925566e-06,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.8937416863281,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08418211148364448,
+  "wins_b": 195,
+  "losses_b": 315,
+  "ties": 0,
+  "mean_diff": {
+   "point": 0.0012761843197441683,
+   "low": -0.21868779895989476,
+   "high": 0.24174016168527626
+  },
+  "median_diff": {
+   "point": -6.923460266974565e-05,
+   "low": -8.984999436263338e-05,
+   "high": -4.7146492222377196e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": 0.010904265932439768,
+   "p_value": 0.9913040994347867,
+   "n": 510,
+   "effect": 0.00048284901128282026,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 58356.0,
+   "p_value": 0.04123236516000607,
+   "n": 510,
+   "effect": -0.10431679521123517,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 195.0,
+   "p_value": 1.2037779155145453e-07,
+   "n": 510,
+   "effect": 0.38235294117647056,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": 0.0012761843197441683,
+   "p_value": 0.99150008499915,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.3278844397169663
+ },
+ "ref_gh": {
+  "vencimientos": 510,
+  "dif_rel": 5.443970016694166e-05,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.87281862439386,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08408216830884947,
+  "wins_b": 192,
+  "losses_b": 318,
+  "ties": 0,
+  "mean_diff": {
+   "point": -0.01964687761453556,
+   "low": -0.22641354338941216,
+   "high": 0.21213488758327526
+  },
+  "median_diff": {
+   "point": -6.278218322625724e-05,
+   "low": -8.640574214416417e-05,
+   "high": -4.062825228264759e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": -0.17607830014222617,
+   "p_value": 0.8603024589552233,
+   "n": 510,
+   "effect": -0.0077968781813276085,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 56786.0,
+   "p_value": 0.011981041043694202,
+   "n": 510,
+   "effect": -0.12841410536817466,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 192.0,
+   "p_value": 2.659406341864857e-08,
+   "n": 510,
+   "effect": 0.3764705882352941,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": -0.01964687761453556,
+   "p_value": 0.8629513704862951,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.31260184737413554
+ },
+ "ref_t_bd_zspline": {
+  "vencimientos": 510,
+  "dif_rel": 0.0003388826156879299,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.7701653193169,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08387953589819033,
+  "wins_b": 170,
+  "losses_b": 340,
+  "ties": 0,
+  "mean_diff": {
+   "point": -0.12230018269146313,
+   "low": -0.25901472452923124,
+   "high": -0.001636125220544553
+  },
+  "median_diff": {
+   "point": -8.714909942228672e-05,
+   "low": -0.00011458616273176065,
+   "high": -6.041251621117732e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": -1.8670182714152745,
+   "p_value": 0.062473672865387964,
+   "n": 510,
+   "effect": -0.08267295863703526,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 45258.0,
+   "p_value": 2.3023914914428786e-09,
+   "n": 510,
+   "effect": -0.30535282606193165,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 170.0,
+   "p_value": 4.2364215147597094e-14,
+   "n": 510,
+   "effect": 0.3333333333333333,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": -0.12230018269146313,
+   "p_value": 0.06328936710632893,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.1835195665981287
+ },
+ "wvega2_bd": {
+  "vencimientos": 510,
+  "dif_rel": 0.0004732160085616499,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.72168540996347,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08376093673063598,
+  "wins_b": 198,
+  "losses_b": 312,
+  "ties": 0,
+  "mean_diff": {
+   "point": -0.17078009204490582,
+   "low": -0.44548289308861194,
+   "high": 0.10303256743065606
+  },
+  "median_diff": {
+   "point": -5.899634067453959e-05,
+   "low": -8.74494218421288e-05,
+   "high": -3.931512293580189e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": -1.2340650594971279,
+   "p_value": 0.21774814010909146,
+   "n": 510,
+   "effect": -0.05464531932077899,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 57142.0,
+   "p_value": 0.016137753172104686,
+   "n": 510,
+   "effect": -0.12295000191857565,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 198.0,
+   "p_value": 5.067628147775635e-07,
+   "n": 510,
+   "effect": 0.38823529411764707,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": -0.17078009204490582,
+   "p_value": 0.22411775882241178,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.38770644848817537
+ },
+ "wvega3_bd": {
+  "vencimientos": 510,
+  "dif_rel": 0.0005967432263211947,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.67710536778964,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.083597840859573,
+  "wins_b": 206,
+  "losses_b": 304,
+  "ties": 0,
+  "mean_diff": {
+   "point": -0.21536013421870503,
+   "low": -0.5332021251845823,
+   "high": 0.064311689704506
+  },
+  "median_diff": {
+   "point": -4.424370998537194e-05,
+   "low": -6.678312657731889e-05,
+   "high": -2.7237194819181346e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": -1.4402293485072963,
+   "p_value": 0.15041730447860163,
+   "n": 510,
+   "effect": -0.06377442748148876,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 57589.0,
+   "p_value": 0.023114424078548954,
+   "n": 510,
+   "effect": -0.11608917539618586,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 206.0,
+   "p_value": 1.6500453542207986e-05,
+   "n": 510,
+   "effect": 0.403921568627451,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": -0.21536013421870503,
+   "p_value": 0.15464845351546486,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.4189261725733346
+ },
+ "wvega2_target_bd": {
+  "vencimientos": 510,
+  "dif_rel": 0.0004732160126411644,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.7216854084912,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08376093664668292,
+  "wins_b": 198,
+  "losses_b": 312,
+  "ties": 0,
+  "mean_diff": {
+   "point": -0.1707800935171738,
+   "low": -0.44548289405370006,
+   "high": 0.10303256651969216
+  },
+  "median_diff": {
+   "point": -5.8996337557451164e-05,
+   "low": -8.744940203270733e-05,
+   "high": -3.931514206034759e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": -1.2340650714114627,
+   "p_value": 0.2177481356735726,
+   "n": 510,
+   "effect": -0.05464531984835459,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 57142.0,
+   "p_value": 0.016137753172104686,
+   "n": 510,
+   "effect": -0.12295000191857565,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 198.0,
+   "p_value": 5.067628147775635e-07,
+   "n": 510,
+   "effect": 0.38823529411764707,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": -0.1707800935171738,
+   "p_value": 0.22411775882241178,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.38770644808740223
+ },
+ "wvega2_t_zspline": {
+  "vencimientos": 510,
+  "dif_rel": 0.0007190399061945962,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.6329694174674,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08360369095938727,
+  "wins_b": 198,
+  "losses_b": 312,
+  "ties": 0,
+  "mean_diff": {
+   "point": -0.25949608454094336,
+   "low": -0.478798282249554,
+   "high": -0.06368057867331989
+  },
+  "median_diff": {
+   "point": -6.178773829387251e-05,
+   "low": -8.146330343801853e-05,
+   "high": -3.41487306872845e-05
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": -2.4843840704637237,
+   "p_value": 0.013298022837510352,
+   "n": 510,
+   "effect": -0.11001037571006833,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 53637.0,
+   "p_value": 0.0005433170356824399,
+   "n": 510,
+   "effect": -0.17674686312881316,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 198.0,
+   "p_value": 5.067628147775635e-07,
+   "n": 510,
+   "effect": 0.38823529411764707,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": -0.25949608454094336,
+   "p_value": 0.01058989410105899,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.2926280212674208
+ },
+ "wvega2_bd_pooled": {
+  "vencimientos": 510,
+  "dif_rel": 0.0005761455496355872,
+  "n": 510,
+  "mean_a": 360.8924655020083,
+  "mean_b": 360.6845389141123,
+  "median_a": 0.08377875525055772,
+  "median_b": 0.08360512011957355,
+  "wins_b": 247,
+  "losses_b": 263,
+  "ties": 0,
+  "mean_diff": {
+   "point": -0.20792658789604693,
+   "low": -0.36202851408103154,
+   "high": -0.10568050663186347
+  },
+  "median_diff": {
+   "point": -2.024847114901005e-06,
+   "low": -5.843379536463189e-06,
+   "high": 3.0286794376396396e-06
+  },
+  "paired_t": {
+   "test": "paired_t",
+   "statistic": -3.37304933493847,
+   "p_value": 0.0008000399025205908,
+   "n": 510,
+   "effect": -0.14936113503413137,
+   "effect_name": "cohen_dz",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "wilcoxon": {
+   "test": "wilcoxon_signed_rank",
+   "statistic": 61877.0,
+   "p_value": 0.3252495110951106,
+   "n": 510,
+   "effect": -0.05027435631786961,
+   "effect_name": "rank_biserial",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_test": {
+   "test": "sign_test",
+   "statistic": 247.0,
+   "p_value": 0.5065941807150826,
+   "n": 510,
+   "effect": 0.4843137254901961,
+   "effect_name": "prop_wins_b",
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {}
+  },
+  "sign_flip": {
+   "test": "sign_flip_mc",
+   "statistic": -0.20792658789604693,
+   "p_value": 0.0002099979000209998,
+   "n": 510,
+   "effect": null,
+   "effect_name": null,
+   "ci_low": null,
+   "ci_high": null,
+   "extra": {
+    "statistic": "mean",
+    "n_perm": 100000
+   }
+  },
+  "mde": 0.17269953601578678
+ }
+}

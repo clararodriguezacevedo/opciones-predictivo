@@ -1,0 +1,132 @@
+{
+  "name": "eda_ins_modelo",
+  "started": "2026-12-08T22:16:54",
+  "status": "ok",
+  "duration_s": 271.509,
+  "git": {
+    "commit": "fcef52a",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "params": {
+    "grupos": {
+      "vol relativa (IV/HV)": [
+        "log_iv_hv_prev",
+        "log_atm_hv_prev",
+        "atm_vs_media60"
+      ],
+      "nivel de vol": [
+        "log_atm_prev",
+        "log_hv"
+      ],
+      "contrato": [
+        "otm",
+        "raiz_T",
+        "es_call",
+        "pos_sonrisa_prev"
+      ],
+      "forma de la superficie": [
+        "skew_prev",
+        "curv_prev",
+        "pend_plazo_prev",
+        "skew_extremo"
+      ],
+      "liquidez": [
+        "spread_atm_prev",
+        "frac_bid_cero_prev",
+        "log_n_contratos_prev"
+      ],
+      "accion": [
+        "log_dolar_vol",
+        "frec_saltos",
+        "ret_20"
+      ],
+      "reportes": [
+        "reporte_esperado",
+        "dias_desde_reporte"
+      ],
+      "persistencia por accion": [
+        "enc_otm_12m",
+        "enc_mid_12m",
+        "enc_bs_12m"
+      ],
+      "paridad anterior": [
+        "paridad_prev"
+      ],
+      "calendario": [
+        "frac_nh"
+      ]
+    },
+    "train_hasta_venc": "2023-12-31",
+    "val_desde": "2024-01-01",
+    "n_train": 700000,
+    "reps_perm": 3,
+    "hgb": "300 iter, lr 0.05, hoja 500, l2 1"
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "filas_train": 700000,
+    "filas_val": 705009,
+    "venc_val": 145,
+    "features": [
+      "log_iv_hv_prev",
+      "log_atm_hv_prev",
+      "atm_vs_media60",
+      "log_atm_prev",
+      "log_hv",
+      "otm",
+      "raiz_T",
+      "es_call",
+      "pos_sonrisa_prev",
+      "skew_prev",
+      "curv_prev",
+      "pend_plazo_prev",
+      "skew_extremo",
+      "spread_atm_prev",
+      "frac_bid_cero_prev",
+      "log_n_contratos_prev",
+      "log_dolar_vol",
+      "frec_saltos",
+      "ret_20",
+      "reporte_esperado",
+      "dias_desde_reporte",
+      "enc_otm_12m",
+      "enc_mid_12m",
+      "enc_bs_12m",
+      "paridad_prev",
+      "frac_nh",
+      "sh_p1",
+      "sh_p2",
+      "sh_f1",
+      "sh_f2",
+      "sh_d1",
+      "sh_d2"
+    ]
+  },
+  "timings_s": {
+    "interacciones_res_bs": 27.207,
+    "importancia_res_bs": 96.136,
+    "arbol_res_bs": 7.137,
+    "interacciones_res_m": 26.402,
+    "importancia_res_m": 93.096,
+    "arbol_res_m": 6.968,
+    "doble_entrada": 10.543,
+    "figuras": 0.553
+  },
+  "metrics": {
+    "interaccion_res_bs": -0.00478722555371025,
+    "interaccion_res_m": -0.016361904006473305
+  },
+  "notes": ""
+}

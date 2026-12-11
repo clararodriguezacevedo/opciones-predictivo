@@ -95,3 +95,64 @@ def test_permutation_canary(quotes):
     assert issues == [] and max(scores) < 0.05
     with pytest.raises(lk.LeakageError):
         lk.assert_clean([lk.Issue("x", "error", "y")])
+
+
+# particion temporal walk forward
+
+def toy_split():
+    from opciones import data
+    return data.TemporalSplit("2024-07-01", 63, [data.Fold("f1", "2024-01-01", "2024-03-31"),
+                                                 data.Fold("f2", "2024-04-01", "2024-04-30")])
+
+
+def toy_contracts():
+    dates = pd.date_range("2023-01-02", "2024-12-31", freq="W-MON")
+    d = np.repeat(dates, 3)
+    e = d + pd.to_timedelta(np.tile([7, 30, 60], len(dates)), unit="D")
+    return pd.Series(d), pd.Series(e)
+
+
+def test_fold_masks_respect_gap_and_expiration():
+    from opciones import data
+    split = toy_split()
+    d, e = toy_contracts()
+    masks = data.fold_masks(d, e, split)
+    assert list(masks) == ["f1", "f2", "final"]
+    tr, va = masks["f1"]
+    assert d[tr].max() <= pd.Timestamp("2024-01-01") - pd.Timedelta(days=63)
+    assert e[tr].max() < pd.Timestamp("2024-01-01")
+    assert d[va].min() >= pd.Timestamp("2024-01-01") and d[va].max() <= pd.Timestamp("2024-03-31")
+    assert e[masks["f2"][1]].max() < pd.Timestamp("2024-07-01")
+    tr, te = masks["final"]
+    assert d[te].min() >= pd.Timestamp("2024-07-01") and e[tr].max() < pd.Timestamp("2024-07-01")
+    starts = {"f1": "2024-01-01", "f2": "2024-04-01", "final": "2024-07-01"}
+    assert errors(lk.check_fold_masks(d, e, masks, starts, 63, "2024-07-01")) == []
+
+
+def test_fold_masks_check_catches_planted_leaks():
+    from opciones import data
+    split = toy_split()
+    d, e = toy_contracts()
+    masks = data.fold_masks(d, e, split)
+    starts = {"f1": "2024-01-01", "f2": "2024-04-01", "final": "2024-07-01"}
+    # train con vencimientos que caen dentro de la validacion
+    bad = dict(masks)
+    bad["f1"] = ((d < pd.Timestamp("2024-01-01")).to_numpy(), masks["f1"][1])
+    msgs = " ".join(map(str, lk.check_fold_masks(d, e, bad, starts, 63)))
+    assert "vencimientos de train" in msgs and "limite con gap" in msgs
+    # validacion que mira el test
+    bad = dict(masks)
+    bad["f2"] = (masks["f2"][0], ((d >= pd.Timestamp("2024-04-01")) & (d <= pd.Timestamp("2024-06-30"))).to_numpy())
+    assert "dentro del test" in " ".join(map(str, lk.check_fold_masks(d, e, bad, starts, 63, "2024-07-01")))
+    # filas en los dos lados
+    bad = {"f1": (np.ones(len(d), bool), masks["f1"][1])}
+    assert "train y evaluacion" in " ".join(map(str, lk.check_fold_masks(d, e, bad, starts, 63)))
+
+
+def test_split_roundtrip(tmp_path, monkeypatch):
+    from opciones import data
+    monkeypatch.setattr(data, "SPLIT_CONFIG", tmp_path / "split.json")
+    data.save_split(toy_split())
+    s = data.load_split()
+    assert s.test_start == "2024-07-01" and s.gap_days == 63 and [f.name for f in s.folds] == ["f1", "f2"]
+    assert s.train_end("2024-01-01") == pd.Timestamp("2023-10-30")

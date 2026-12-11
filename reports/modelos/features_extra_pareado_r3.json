@@ -1,0 +1,35 @@
+{
+ "f1_f7": {
+  "vencimientos": 454,
+  "gana_candidato": 251,
+  "pierde_candidato": 203,
+  "mejora_ecm_rel": 0.0007077853695544034,
+  "mean_diff": {
+   "point": 0.05930498745243694,
+   "low": 0.014660169887558252,
+   "high": 0.14237990737951767
+  }
+ },
+ "f1_f6": {
+  "vencimientos": 454,
+  "gana_candidato": 251,
+  "pierde_candidato": 203,
+  "mejora_ecm_rel": 0.0007077853695544034,
+  "mean_diff": {
+   "point": 0.05930498745243694,
+   "low": 0.014660169887558252,
+   "high": 0.14237990737951767
+  }
+ },
+ "f7": {
+  "vencimientos": 0,
+  "gana_candidato": 0,
+  "pierde_candidato": 0,
+  "mejora_ecm_rel": NaN,
+  "mean_diff": {
+   "point": NaN,
+   "low": NaN,
+   "high": NaN
+  }
+ }
+}
