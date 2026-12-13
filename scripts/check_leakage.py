@@ -25,6 +25,14 @@ def audit_features_config() -> list[leakage.Issue]:
     return leakage.check_forbidden_features(cfg.features, target=cfg.target, allow=cfg.allow)
 
 
+def audit_final_features() -> list[leakage.Issue]:
+    # las features del modelo final viven en config/modelo_final.json, features.json es la del baseline
+    if not data.FINAL_CONFIG.exists():
+        return [leakage.Issue("features", "warning", "todavia no hay config/modelo_final.json")]
+    cfg = data.load_final_config()
+    return leakage.check_forbidden_features(cfg["features"], target="y")
+
+
 def audit_split() -> list[leakage.Issue]:
     # particion temporal, revisa la config y aplica data.fold_masks a los pares fecha y vencimiento del universo
     try:
@@ -72,7 +80,7 @@ def audit_code() -> list[leakage.Issue]:
 
 
 def main() -> int:
-    issues = audit_features_config() + audit_split() + audit_code()
+    issues = audit_features_config() + audit_final_features() + audit_split() + audit_code()
     errors = [i for i in issues if i.severity == "error"]
     for i in issues:
         print(i)

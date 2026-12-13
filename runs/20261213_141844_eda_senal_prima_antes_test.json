@@ -1,0 +1,55 @@
+{
+  "name": "eda_senal_prima_antes_test",
+  "started": "2026-12-13T14:18:44",
+  "status": "ok",
+  "duration_s": 12.682,
+  "git": {
+    "commit": "b9689ff",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "optuna": "5.1.0"
+    }
+  },
+  "params": {
+    "bloque": "vencimiento",
+    "n_boot": 1000,
+    "variante": "limpio",
+    "caro": "precio medio total / pago descontado total, mayor a 1 es caro",
+    "prima_vol": "media de log(iv_mid / rv_hasta_venc)",
+    "antes_test": true
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "figuras": [
+      "../figures/eda/senal_antes_test/prima_precio_pago_tramos.png",
+      "../figures/eda/senal_antes_test/prima_vol_tramos.png",
+      "../figures/eda/senal_antes_test/prima_mapa.png",
+      "../figures/eda/senal_antes_test/prima_tiempo.png"
+    ],
+    "meses": 77
+  },
+  "timings_s": {
+    "tramos": 3.626,
+    "cruces": 3.43,
+    "tiempo": 2.485,
+    "figuras": 3.072
+  },
+  "metrics": {
+    "spearman_mensual_caro_vix": -0.022556390977443604,
+    "spearman_mensual_logivrv_vix": -0.20724012829275987,
+    "frac_meses_caro_significativo": 0.6233766233766234,
+    "frac_meses_barato_significativo": 0.03896103896103896
+  },
+  "notes": ""
+}

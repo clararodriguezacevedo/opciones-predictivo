@@ -64,3 +64,5 @@ runs/           un json por corrida y un índice
 - Cada decisión queda en `docs/decisiones.md` con su test estadístico y el commit
 - Cada corrida queda en `runs/` con tiempos, parámetros, datos y métricas
 - La auditoría rechaza como feature cualquier dato de la cotización del mismo día (bid, ask, IV, griegas). Los valores de una fecha anterior llevan sufijo `_prev` o `_lagN`
+- La auditoría revisa las features del baseline (`config/features.json`) y las 45 del modelo final (`config/modelo_final.json`)
+- Las cifras de prima y estrategia del EDA están recalculadas sin el período de test en [reports/eda/senal.md](reports/eda/senal.md), sección Sin el período de test

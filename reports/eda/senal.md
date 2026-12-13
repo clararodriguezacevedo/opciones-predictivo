@@ -12,6 +12,21 @@ Parte del EDA que mira el problema desde el juez (el pago real al vencimiento de
 - Comparaciones pareadas con `stats.paired_compare` sobre el ECM por vencimiento (una unidad por vencimiento con al menos 50 contratos)
 - Scripts `scripts/eda/senal_*.py` (`senal_base.py` arma la cache, después `rivales`, `prima`, `target`, `senales`, `estrategia`, `evaluacion`), runs `eda_senal_*` en `runs/`, tablas y figuras en `reports/figures/eda/senal/`
 
+## Sin el período de test
+
+Todo lo de este reporte usa la base completa, febrero 2019 a diciembre 2026, que incluye el test (vencimientos desde julio 2025). Para que las conclusiones de prima y estrategia no dependan del test se recalcularon con las mismas caches cortadas en vencimientos anteriores a 2025-07-01 (627 de 780 vencimientos, `SENAL_ANTES_TEST=1`, runs `eda_senal_*_antes_test`, tablas y figuras en `reports/figures/eda/senal_antes_test/`). Las conclusiones se sostienen
+
+| Cifra | Base completa | Antes del test |
+|---|---|---|
+| Mercado contra BS con HV, mejora del ECM | 1.7% [1.1, 2.4] | 2.1% [1.1, 3.2] |
+| Precio medio sobre pago, total | 1.031 [1.018, 1.041] | 1.030 [1.011, 1.043] |
+| Puts OTM muy lejos, precio medio sobre pago | 3.70 [2.93, 4.65] | 4.27 [3.24, 5.50] |
+| Largo y corto por deciles de IV de hoy sobre HV, al medio y cubierto | +1.18 [1.08, 1.28] | +1.12 [1.01, 1.23] |
+| Ídem cruzando el spread, cubierto | -1.93 [-2.02, -1.82] | -1.92 [-2.04, -1.79] |
+| Años con la estrategia al medio y cubierta positiva | 8 de 8 | 7 de 7 (2025 solo enero a junio) |
+
+Son cifras descriptivas sobre el pago al medio. No hay backtest con capital, Sharpe ni drawdown, y cruzando el spread la estrategia pierde en todos los años
+
 ## Lo más importante
 
 1. **El mercado le gana a BS con HV, pero por poco y no en todos lados.** Con los tres rivales en las mismas 80.6 M filas, el ECM del medio es 1.7% menor que el de BS con HV (IC 1.1% a 2.4%) y gana en 364 de 493 vencimientos (Wilcoxon p 8e-32, rank biserial -0.61). BS con IV anterior empata con el mercado (diferencia 0.02%, IC -0.01% a 0.06%). El R² de los tres contra el pago es 0.53 a 0.54
@@ -89,7 +104,7 @@ Parte del EDA que mira el problema desde el juez (el pago real al vencimiento de
 | Dimensión | Más caras | Más justas o baratas |
 |---|---|---|
 | moneyness | OTM muy lejos 2.25 [2.02, 2.54], OTM lejos 1.35 | ITM profunda 1.013 [1.009, 1.017] |
-| tipo y moneyness | puts OTM muy lejos 3.70, puts OTM lejos 1.71, puts OTM 1.28 | calls ITM, ATM y OTM 0.985 a 0.994 (IC incluyen 1) |
+| tipo y moneyness | puts OTM muy lejos 3.70 (4.27 antes del test), puts OTM lejos 1.71, puts OTM 1.28 | calls ITM, ATM y OTM 0.985 a 0.994 (IC incluyen 1) |
 | plazo | todos 1.02 a 1.04, menos de 7 días con OTM a 2.4 y OTM muy lejos a 24 | |
 | liquidez | spread mayor a 40% 1.117 [1.098, 1.134] | spread menor a 5% 1.005 [0.996, 1.013] |
 | tamaño (volumen en dólares) | Q1 chicas 1.046 [1.030, 1.060] | Q5 grandes 1.018 [1.009, 1.026] |
@@ -252,7 +267,7 @@ Universo limpio, DTE 7 a 60, |otm| hasta 0.30, mid de al menos 0.10. Dentro de c
 | solo vender D10 al medio | +1.07 [0.98, 1.15] | +0.72 [0.61, 0.81] |
 | solo vender D10 al bid, cubierto | -1.10 [-1.20, -1.02] | -1.37 [-1.49, -1.30] |
 
-- Al medio y cubierta es positiva los 8 años (de +0.53 en 2019 a +1.44 en 2025 con IV de hoy). La de IV anterior pierde fuerza y en 2020 su IC incluye cero
+- Al medio y cubierta es positiva los 8 años (de +0.53 en 2019 a +1.44 en 2025 con IV de hoy), y los 7 años anteriores al test si se corta en junio 2025. La de IV anterior pierde fuerza y en 2020 su IC incluye cero
 - **El spread se come todo.** El medio spread de estas opciones vale más que la sobreprima. Para la pregunta "cara o barata" esto significa que el valor del modelo está en el ordenamiento y en los tramos de spread chico, y que el backtest tiene que reportarse siempre al medio y cruzando el spread
 
 ![Por año](../figures/eda/senal/est_anual.png)

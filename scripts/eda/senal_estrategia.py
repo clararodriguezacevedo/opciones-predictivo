@@ -58,7 +58,8 @@ def main():
     params = {"universo": "limpio, DTE 7 a 60, |otm| <= 0.30, mid >= 0.10", "deciles": "dentro de cada fecha",
               "cobertura": "estatica, delta de la fuente al abrir, hasta el vencimiento", "n_boot": N_BOOT,
               "bloque": "vencimiento"}
-    with tracking.run("eda_senal_estrategia", params=params) as r:
+    params["antes_test"] = sc.ANTES_TEST
+    with tracking.run("eda_senal_estrategia" + ("_antes_test" if sc.ANTES_TEST else ""), params=params) as r:
         c = sc.load_cache("estrategia")
         c["anio"] = c["date"].dt.year
         with r.step("deciles"):

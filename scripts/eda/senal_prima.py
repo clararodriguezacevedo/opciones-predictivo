@@ -64,7 +64,8 @@ def main():
     params = {"bloque": "vencimiento", "n_boot": N_BOOT, "variante": "limpio",
               "caro": "precio medio total / pago descontado total, mayor a 1 es caro",
               "prima_vol": "media de log(iv_mid / rv_hasta_venc)"}
-    with tracking.run("eda_senal_prima", params=params) as r:
+    params["antes_test"] = sc.ANTES_TEST
+    with tracking.run("eda_senal_prima" + ("_antes_test" if sc.ANTES_TEST else ""), params=params) as r:
         vix = sc.vix_table()
         with r.step("tramos"):
             tabs, cache = {}, {}

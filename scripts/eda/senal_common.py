@@ -2,6 +2,7 @@
 # Los intermedios (agregados de la base completa, muestra de filas, superficie por accion y fecha) quedan
 # cacheados en el temporal del sistema, los arma senal_base.py
 
+import os
 import sys
 import tempfile
 from pathlib import Path
@@ -19,7 +20,9 @@ import pandas as pd  # noqa: E402
 from opciones import data, paths  # noqa: E402
 
 SEED = 42
-FIG_DIR = paths.FIGURES / "eda" / "senal"
+# con SENAL_ANTES_TEST=1 las caches se cortan en vencimientos anteriores al inicio del test y las salidas van aparte
+ANTES_TEST = os.environ.get("SENAL_ANTES_TEST") == "1"
+FIG_DIR = paths.FIGURES / "eda" / ("senal_antes_test" if ANTES_TEST else "senal")
 REPORT = paths.ROOT / "reports" / "eda" / "senal.md"
 CACHE = Path(tempfile.gettempdir()) / "opciones_eda_senal"
 YEARS = list(range(2019, 2027))
@@ -47,7 +50,7 @@ def savefig(fig, name: str) -> str:
     fig.tight_layout()
     fig.savefig(FIG_DIR / f"{name}.png")
     plt.close(fig)
-    return f"../figures/eda/senal/{name}.png"
+    return f"../figures/eda/{FIG_DIR.name}/{name}.png"
 
 
 def save_table(df: pd.DataFrame, name: str) -> None:
@@ -64,7 +67,10 @@ def load_cache(name: str) -> pd.DataFrame:
     f = cache_path(name)
     if not f.exists():
         raise FileNotFoundError(f"falta {f}, correr antes scripts/eda/senal_base.py")
-    return pd.read_parquet(f)
+    df = pd.read_parquet(f)
+    if ANTES_TEST and "expiration" in df.columns:
+        df = df[pd.to_datetime(df["expiration"]) < pd.Timestamp(data.load_split().test_start)]
+    return df
 
 
 def panel_months() -> list[tuple[int, int]]:

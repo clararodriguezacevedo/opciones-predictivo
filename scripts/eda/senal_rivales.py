@@ -103,7 +103,8 @@ def plot_groups(tabs: dict, stat: str, ylabel: str, title: str, name: str, ref: 
 def main():
     params = {"bloque": "vencimiento", "n_boot": N_BOOT, "conjunto": "filas con los tres rivales definidos",
               "variantes": ["limpio", "todo"]}
-    with tracking.run("eda_senal_rivales", params=params) as r:
+    params["antes_test"] = sc.ANTES_TEST
+    with tracking.run("eda_senal_rivales" + ("_antes_test" if sc.ANTES_TEST else ""), params=params) as r:
         with r.step("cargar"):
             base = sc.load_cache("agg_base")
             sect = sc.load_cache("agg_sector")

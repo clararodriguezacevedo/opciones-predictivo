@@ -1,0 +1,268 @@
+{
+  "name": "eda_senal_rivales_antes_test",
+  "started": "2026-12-13T14:18:25",
+  "status": "ok",
+  "duration_s": 15.785,
+  "git": {
+    "commit": "b9689ff",
+    "branch": "main",
+    "dirty": true
+  },
+  "env": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "optuna": "5.1.0"
+    }
+  },
+  "params": {
+    "bloque": "vencimiento",
+    "n_boot": 1000,
+    "conjunto": "filas con los tres rivales definidos",
+    "variantes": [
+      "limpio",
+      "todo"
+    ],
+    "antes_test": true
+  },
+  "features": [],
+  "n_features": 0,
+  "data": {
+    "filas_comunes_limpio": 52413481.0,
+    "filas_comunes_todo": 54825855.0,
+    "filas_calibracion": 2097145,
+    "figuras": [
+      "../figures/eda/senal_antes_test/riv_sesgo_tramos.png",
+      "../figures/eda/senal_antes_test/riv_skill_tramos.png",
+      "../figures/eda/senal_antes_test/riv_calibracion.png"
+    ]
+  },
+  "timings_s": {
+    "cargar": 1.138,
+    "global": 0.453,
+    "tramos": 6.444,
+    "pareadas": 1.814,
+    "calibracion": 3.415,
+    "figuras": 2.5
+  },
+  "metrics": {
+    "sesgo_mid_limpio": 1.030025859657671,
+    "rmse_mid_limpio": 8.424522570389078,
+    "r2_mid_limpio": 0.5612665277609437,
+    "skill_mid_limpio": 0.0205050686954672,
+    "sesgo_bs_hv_limpio": 1.004817324884801,
+    "rmse_bs_hv_limpio": 8.51224669857199,
+    "r2_bs_hv_limpio": 0.5520819371114738,
+    "sesgo_bs_iv_prev_limpio": 1.0307138029810243,
+    "rmse_bs_iv_prev_limpio": 8.424578468418764,
+    "r2_bs_iv_prev_limpio": 0.5612607056107122,
+    "skill_bs_iv_prev_limpio": 0.020492070447095667,
+    "skill_mid_vs_ivprev_limpio": 1.3270181873248355e-05,
+    "sesgo_mid_todo": 1.0337769539609596,
+    "rmse_mid_todo": 10.201769025806625,
+    "r2_mid_todo": 0.4854365283604667,
+    "skill_mid_todo": -0.40474581280196054,
+    "sesgo_bs_hv_todo": 1.0043466112186898,
+    "rmse_bs_hv_todo": 8.6074917178052,
+    "r2_bs_hv_todo": 0.6336963833953952,
+    "sesgo_bs_iv_prev_todo": 1.0340124300537468,
+    "rmse_bs_iv_prev_todo": 8.5500545492969,
+    "r2_bs_iv_prev_todo": 0.6385687076221979,
+    "skill_bs_iv_prev_todo": 0.013301327112098749,
+    "skill_mid_vs_ivprev_todo": -0.42368268185717284,
+    "pareadas": {
+      "limpio": {
+        "bs_iv_prev_vs_bs_hv": {
+          "n_bloques": 348,
+          "mse_a": 0.006512987355102791,
+          "mse_b": 0.006389602633149241,
+          "dif_media": {
+            "point": -0.0001233847219535509,
+            "low": -0.00016923854066874452,
+            "high": -8.836760316214057e-05
+          },
+          "dif_mediana": {
+            "point": -5.265808219163384e-05,
+            "low": -6.095935062291522e-05,
+            "high": -3.783513661596258e-05
+          },
+          "gana_b": 84,
+          "pierde_b": 264,
+          "wilcoxon_p": 4.837716144012273e-25,
+          "rank_biserial": -0.6393307644172184,
+          "dz": -0.3213525981488312
+        },
+        "mid_vs_bs_hv": {
+          "n_bloques": 348,
+          "mse_a": 0.006512987355102791,
+          "mse_b": 0.006387476747498508,
+          "dif_media": {
+            "point": -0.0001255106076042828,
+            "low": -0.00017104429460001582,
+            "high": -8.760988889304231e-05
+          },
+          "dif_mediana": {
+            "point": -5.1789295595034996e-05,
+            "low": -6.245739862142724e-05,
+            "high": -3.721317382668701e-05
+          },
+          "gana_b": 90,
+          "pierde_b": 258,
+          "wilcoxon_p": 2.1842061508565307e-22,
+          "rank_biserial": -0.602015611105622,
+          "dz": -0.3175232291680833
+        },
+        "mid_vs_bs_iv_prev": {
+          "n_bloques": 348,
+          "mse_a": 0.006389602633149241,
+          "mse_b": 0.006387476747498508,
+          "dif_media": {
+            "point": -2.125885650731916e-06,
+            "low": -1.0795043096676246e-05,
+            "high": 9.04877493772834e-06
+          },
+          "dif_mediana": {
+            "point": -8.418993110944663e-07,
+            "low": -3.233838743765032e-06,
+            "high": 8.755010724784389e-07
+          },
+          "gana_b": 164,
+          "pierde_b": 184,
+          "wilcoxon_p": 0.2213068982780192,
+          "rank_biserial": -0.0756512861047986,
+          "dz": -0.02265464940476756
+        }
+      },
+      "todo": {
+        "bs_iv_prev_vs_bs_hv": {
+          "n_bloques": 348,
+          "mse_a": 0.006397787129650786,
+          "mse_b": 0.006301985294938712,
+          "dif_media": {
+            "point": -9.580183471207465e-05,
+            "low": -0.00013992279845889997,
+            "high": -6.211733135228291e-05
+          },
+          "dif_mediana": {
+            "point": -3.099787798617644e-05,
+            "low": -4.24560665760014e-05,
+            "high": -2.148820941102504e-05
+          },
+          "gana_b": 122,
+          "pierde_b": 226,
+          "wilcoxon_p": 2.537375740822532e-11,
+          "rank_biserial": -0.41264038467872083,
+          "dz": -0.26095025859118676
+        },
+        "mid_vs_bs_hv": {
+          "n_bloques": 348,
+          "mse_a": 0.006397787129650786,
+          "mse_b": 0.009999178440583215,
+          "dif_media": {
+            "point": 0.0036013913109324298,
+            "low": 0.0002385144766992233,
+            "high": 0.017426769225995817
+          },
+          "dif_mediana": {
+            "point": -9.494542496770678e-06,
+            "low": -2.3860220672509242e-05,
+            "high": 2.628464992297775e-06
+          },
+          "gana_b": 160,
+          "pierde_b": 188,
+          "wilcoxon_p": 0.24878393963551892,
+          "rank_biserial": -0.07133682442446398,
+          "dz": 0.060223918865033414
+        },
+        "mid_vs_bs_iv_prev": {
+          "n_bloques": 348,
+          "mse_a": 0.006301985294938712,
+          "mse_b": 0.009999178440583215,
+          "dif_media": {
+            "point": 0.0036971931456445026,
+            "low": 0.00033701704547160153,
+            "high": 0.01751562406329081
+          },
+          "dif_mediana": {
+            "point": 1.5031917441502311e-05,
+            "low": 1.203899267286567e-05,
+            "high": 1.8097142434857914e-05
+          },
+          "gana_b": 260,
+          "pierde_b": 88,
+          "wilcoxon_p": 1.2523431927698232e-24,
+          "rank_biserial": 0.6336659750354049,
+          "dz": 0.06182708654970102
+        }
+      }
+    },
+    "pareadas_por_fecha": {
+      "bs_iv_prev_vs_bs_hv": {
+        "n_bloques": 964,
+        "mse_a": 0.007329487738785113,
+        "mse_b": 0.007174831740341165,
+        "dif_media": {
+          "point": -0.00015465599844394844,
+          "low": -0.00019485081755018287,
+          "high": -0.00012492624932093616
+        },
+        "dif_mediana": {
+          "point": -4.575709625569179e-05,
+          "low": -5.491683121921359e-05,
+          "high": -3.898310086317743e-05
+        },
+        "gana_b": 292,
+        "pierde_b": 672,
+        "wilcoxon_p": 1.4623182374579304e-51,
+        "rank_biserial": -0.5616795304538517,
+        "dz": -0.2805615654365548
+      },
+      "mid_vs_bs_hv": {
+        "n_bloques": 964,
+        "mse_a": 0.007329487738785113,
+        "mse_b": 0.007174793582975629,
+        "dif_media": {
+          "point": -0.00015469415580948294,
+          "low": -0.00019632640385364758,
+          "high": -0.00012397305820235747
+        },
+        "dif_mediana": {
+          "point": -4.608334659626616e-05,
+          "low": -5.699719157570846e-05,
+          "high": -3.8812161800214564e-05
+        },
+        "gana_b": 302,
+        "pierde_b": 662,
+        "wilcoxon_p": 3.1968729239302466e-48,
+        "rank_biserial": -0.54251069593447,
+        "dz": -0.27321965787359664
+      },
+      "mid_vs_bs_iv_prev": {
+        "n_bloques": 964,
+        "mse_a": 0.007174831740341165,
+        "mse_b": 0.007174793582975629,
+        "dif_media": {
+          "point": -3.815736553447625e-08,
+          "low": -9.233698298530239e-06,
+          "high": 7.1441363877888425e-06
+        },
+        "dif_mediana": {
+          "point": 2.86745685702805e-09,
+          "low": -1.0554948347606466e-06,
+          "high": 1.341691115805399e-06
+        },
+        "gana_b": 485,
+        "pierde_b": 479,
+        "wilcoxon_p": 0.9447722966860551,
+        "rank_biserial": 0.0025756240190914366,
+        "dz": -0.0003039706172919378
+      }
+    }
+  },
+  "notes": ""
+}

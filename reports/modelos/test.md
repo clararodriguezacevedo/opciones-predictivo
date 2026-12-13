@@ -98,7 +98,7 @@ Gana los tres semestres a los tres rivales con IC que excluye cero (2026 S1 cont
 - El modelo final le gana a Black-Scholes con volatilidad histórica por 1.83% de ECM en un test de 17 meses que nunca se usó (julio 2025 a noviembre 2026, 25.7 M cotizaciones), con IC de 1.6% a 2.2% y ganando en 132 de 161 vencimientos
 - También le gana al precio de mercado (0.47%) y a BS con la IV de ayer (0.70%), en los tres semestres del test. El resultado queda entre la media de validación y el último fold, no hubo sobreajuste en la selección
 - Donde el mercado es líquido (spread hasta 15%) empata, el valor del modelo está en las opciones ilíquidas y en ordenar mejor el riesgo, no en ganarle al mercado donde ya es eficiente
-- Del dinero hacia adentro el modelo está calibrado casi perfecto (precio sobre pago 1.00), el mercado cobra de más en todas partes y mucho en las colas, los puts muy fuera del dinero cotizan 1.6 veces lo que pagaron
+- Del dinero hacia adentro el modelo está calibrado casi perfecto (precio sobre pago 1.00), el mercado cobra de más en todas partes y mucho en las colas, las opciones muy fuera del dinero (calls y puts juntos) cotizan 1.6 veces lo que pagaron
 - La limitación más clara son las colas lejanas, el modelo las subvalúa (0.77) cuando la vol sorprende al alza, igual que en 2022 y en 2025 en validación. El HGB solo las calibra mejor (0.84) y en test empata con el ensamble
 - Usar el modelo como señal de cara o barata cruzando el spread no deja ganancia con una regla simple (pago sobre bid 1.02, sobre ask 0.95), la ventaja es de valuación
 - Todo es reproducible, `train_final.py` entrena y guarda, `predict.py` aplica al test y el mismo código reentrenado en f7 replica bit a bit la validación

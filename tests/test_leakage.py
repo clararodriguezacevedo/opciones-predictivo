@@ -156,3 +156,10 @@ def test_split_roundtrip(tmp_path, monkeypatch):
     s = data.load_split()
     assert s.test_start == "2024-07-01" and s.gap_days == 63 and [f.name for f in s.folds] == ["f1", "f2"]
     assert s.train_end("2024-01-01") == pd.Timestamp("2023-10-30")
+
+
+def test_features_modelo_final_limpias():
+    from opciones import data
+    cfg = data.load_final_config()
+    errores = [i for i in lk.check_forbidden_features(cfg["features"], target="y") if i.severity == "error"]
+    assert not errores

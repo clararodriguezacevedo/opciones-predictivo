@@ -204,7 +204,7 @@ Pareado por vencimiento, 7 folds juntos (510 pares fold y vencimiento, ECM sumad
 Por qué
 
 - Es el único candidato que mejora a B (el mejor modelo simple) con evidencia, -0.043% de ECM en el pareado con IC que excluye cero y t p 1e-5, +4 bp en f1 a f6 y +7 bp en f7, por encima del piso de ruido de 2 a 3 bp. Contra A, el punto de partida, es el de mayor baja del ECM (0.148%) y gana los 7 folds a los tres rivales
-- No depende de pesos ajustados, con los pesos elegidos en f1 a f6 (0.3, 0.4, 0.3) da lo mismo que a tercios, y su ventaja aparece en f7 que no se usó para nada (1.62 contra 1.55 de B y 1.48 de O). El HGB de Optuna es mejor solo en f1 a f6 y peor en f7, señal de sobreajuste a los folds de tuning
+- No depende de pesos ajustados, con los pesos elegidos en f1 a f6 (0.3, 0.4, 0.3) da lo mismo que a tercios, y su ventaja aparece en f7, que no se usó para tunear pero sí para desempatar contra O (1.62 contra 1.55 de B y 1.48 de O, en f1 a f6 F y O empatan con p 0.35). La elección sobre B se sostiene sin f7 por el pareado en f1 a f6. El HGB de Optuna es mejor solo en f1 a f6 y peor en f7, señal de sobreajuste a los folds de tuning
 - Las colas quedan calibradas como B (diferencias de 0.01 a 0.04 en el sesgo por tramo, en ambos sentidos)
 - Contra él, gana a B en el promedio pero no en el vencimiento típico (243 de 510, Wilcoxon p 0.05), su ventaja está en los vencimientos de vol alta, que son los que más pesan en el ECM del pago. Si se prioriza la simplicidad, B (un solo HGB con la misma capa) es la alternativa con 4 a 7 bp menos y Wilcoxon a favor contra A
 - Costo, ajustar los tres modelos con 1 M filas lleva unos 3 minutos (HGB 40 s, XGB 40 s, lineal 2 minutos con los ajustes fuera de muestra para la capa)
@@ -225,7 +225,7 @@ Por qué
 - Lo que más movió el resultado no fue el algoritmo sino **qué le pedimos al modelo**, pesar cada fila por cuánto pesa su error en el precio (vega^3), una pérdida que no persiga los saltos, días hábiles y colas gruesas en la valuación. Los hiperparámetros casi no importan (meseta ancha)
 - Las mejoras no se suman, todas atacan los mismos vencimientos de vol alta. Por eso el paso final fue un **ensamble de tres familias distintas** (dos árboles y un lineal robusto), cuyo valor está en que se equivocan en folds distintos
 - Resultado contra el punto de partida (HGB simple), media f1 a f6 de 1.80% a 1.94% sobre BS con HV y f7 de 1.41% a 1.62%. Contra el precio de mercado de 0.91% a 1.04% y f7 de 0.36% a 0.57%. Gana los 7 folds a los tres rivales, pareado por vencimiento ECM 0.15% menor con p 0.0007
-- La ganancia es chica en ECM porque el pago de una opción es muy ruidoso (lo domina el azar del precio final), pero es consistente, y el mismo modelo con pesos iguales la repite en el fold que no se usó para elegir
+- La ganancia es chica en ECM porque el pago de una opción es muy ruidoso (lo domina el azar del precio final), pero es consistente, y el mismo modelo con pesos iguales la repite en f7, que no se usó para tunear (sí para desempatar contra O)
 - Límites, contra el mercado líquido (spread hasta 15%) no hay ventaja, el valor del modelo está en las opciones ilíquidas. Las OTM lejanas quedan bien calibradas en regímenes normales y se subvalúan cuando la vol sorprende al alza (2022 S2 y 2025, 0.50 a 0.64), nada ajustado en el pasado lo puede anticipar
 
 ## Decisiones propuestas para loguear

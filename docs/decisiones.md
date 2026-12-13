@@ -427,3 +427,35 @@ Evidencia
 }
 ```
 Commit de5e783 (dirty True)
+
+## 2026-12-13 Correccion sobre f7 y el EDA del edge
+Decision f7 no se uso para tunear pero si para desempatar F igual contra O (en f1 a f6 empatan, pareado p 0.35). La eleccion de F sobre B se sostiene en f1 a f6 (pareado t p 1e-5). El unico holdout limpio es el test. Las cifras de prima y estrategia de senal.md se recalcularon con vencimientos anteriores a 2025-07-01 y se sostienen (puts OTM muy lejos 4.27, estrategia al medio cubierta positiva 7 de 7 anios, cruzando el spread pierde)
+Parametros `{"corte": "expiration < 2025-07-01"}`
+Evidencia
+
+```json
+{
+  "f_vs_o_p": 0.35,
+  "f_vs_b_t_p": 1e-05,
+  "runs": [
+    "eda_senal_prima_antes_test",
+    "eda_senal_estrategia_antes_test",
+    "eda_senal_rivales_antes_test"
+  ],
+  "vencimientos_antes_test": 627
+}
+```
+Commit b9689ff (dirty True)
+
+## 2026-12-13 Auditoria de leakage sobre las features del modelo final
+Decision check_leakage revisa tambien las 45 features de config/modelo_final.json, ademas de config/features.json que queda como config del baseline
+Alternativas descartadas reemplazar features.json, cambiaria el baseline
+Evidencia
+
+```json
+{
+  "errores": 0,
+  "test": "tests/test_leakage.py::test_features_modelo_final_limpias"
+}
+```
+Commit b9689ff (dirty True)
