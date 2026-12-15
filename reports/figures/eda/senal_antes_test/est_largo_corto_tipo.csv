@@ -1,5 +1,0 @@
-senal,call_put,ls_medio,ls_medio_lo,ls_medio_hi,ls_spread,ls_spread_lo,ls_spread_hi,ls_medio_cubierto,ls_medio_cubierto_lo,ls_medio_cubierto_hi,ls_spread_cubierto,ls_spread_cubierto_lo,ls_spread_cubierto_hi,solo_venta_d10_medio,solo_venta_d10_medio_lo,solo_venta_d10_medio_hi,solo_venta_d10_bid_cubierto,solo_venta_d10_bid_cubierto_lo,solo_venta_d10_bid_cubierto_hi,contratos
-iv_hv_hoy,Call,0.992247,0.632908,1.32581,-2.22956,-2.58026,-1.8675,1.20218,1.04525,1.33653,-2.01963,-2.1604,-1.88394,0.91514,0.361262,1.49602,-1.40625,-1.65729,-1.26006,5.02267e+06
-iv_hv_hoy,Put,0.600194,0.202055,0.993906,-2.36969,-2.77548,-1.95232,1.04928,0.937802,1.15365,-1.9206,-2.04892,-1.79785,1.09484,0.650447,1.48694,-0.896278,-0.997653,-0.81714,5.41938e+06
-iv_hv_prev,Call,0.394354,0.0355146,0.73058,-2.78096,-3.14168,-2.424,0.617554,0.464297,0.770028,-2.55776,-2.71054,-2.40183,0.502942,-0.0904702,1.10452,-1.74649,-2.00224,-1.5816,4.36569e+06
-iv_hv_prev,Put,0.148074,-0.282853,0.564945,-2.77376,-3.23166,-2.32477,0.515874,0.412676,0.626154,-2.40596,-2.5397,-2.26563,0.73276,0.260732,1.1547,-1.1417,-1.25024,-1.05837,4.70099e+06

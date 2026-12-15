@@ -1,9 +1,0 @@
-feature,tipo,objetivo,rho,lo,hi,celdas
-dif_rel_prev,Call,mercado,-0.00457811,-0.0164253,0.00562721,2357106
-dif_rel_prev,Call,bs,0.0130136,0.00106024,0.0233975,2357106
-dif_rel_prev,Put,mercado,-0.0169591,-0.0271066,-0.00473201,2357195
-dif_rel_prev,Put,bs,-0.0293246,-0.0393532,-0.0166207,2357195
-dif_rel_acc_prev,Call,mercado,-0.0116288,-0.0223817,-0.000815276,2623373
-dif_rel_acc_prev,Call,bs,0.00506991,-0.0051764,0.0157439,2623373
-dif_rel_acc_prev,Put,mercado,-0.0234886,-0.0349945,-0.0130637,2623922
-dif_rel_acc_prev,Put,bs,-0.0337824,-0.0454456,-0.0233582,2623922

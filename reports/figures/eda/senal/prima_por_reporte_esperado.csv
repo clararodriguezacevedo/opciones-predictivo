@@ -1,3 +1,0 @@
-grupo,n,n_lo,n_hi,caro_mid,caro_mid_lo,caro_mid_hi,caro_bs_hv,caro_bs_hv_lo,caro_bs_hv_hi,log_iv_rv,log_iv_rv_lo,log_iv_rv_hi,frac_iv_mayor,frac_iv_mayor_lo,frac_iv_mayor_hi,sd_log_iv_rv,sd_log_iv_rv_lo,sd_log_iv_rv_hi
-False,7.42875e+07,6.42647e+07,8.52199e+07,1.02738,1.01425,1.03686,1.01104,0.995886,1.02296,0.359702,0.335099,0.382944,0.784625,0.766629,0.801643,0.545275,0.527046,0.566233
-True,2.51032e+07,2.08014e+07,2.91372e+07,1.02901,1.01881,1.03805,0.974014,0.95885,0.99189,0.263209,0.242474,0.284396,0.75056,0.73002,0.770117,0.429313,0.420088,0.439181

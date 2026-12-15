@@ -8,10 +8,15 @@ __pycache__/
 data/
 tools/
 
-# artefactos pesados, solo se versiona el split
+# artefactos pesados, solo se versiona el modelo final
 artifacts/*
 !artifacts/.gitkeep
-!artifacts/split.csv
+!artifacts/modelo_final/
+
+# salidas de cada corrida, se regeneran
+runs/*
+!runs/.gitkeep
+reports/
 
 # notas privadas para Claude
 CLAUDE.md

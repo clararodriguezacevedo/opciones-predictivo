@@ -1,68 +1,72 @@
-# Valuación de opciones sobre acciones con aprendizaje automático
+# ¿Está cara esta opción?
 
-Trabajo final de Análisis Predictivo (ITBA). Individual
+Trabajo final de Análisis Predictivo, ITBA. Clara Rodriguez Acevedo
 
-## Problema
+La presentación está en [presentacion.pdf](presentacion.pdf)
 
-¿Un modelo de aprendizaje automático estima el valor de una opción mejor que Black-Scholes? Y con ese valor, ¿se puede saber si una opción cotiza cara o barata?
+## De qué se trata
 
-Black-Scholes es la referencia del mercado pero supone volatilidad constante y que la acción no da saltos. Cada candidato (BS con volatilidad histórica, BS con la IV de la fecha anterior, el precio de mercado y el modelo) se juzga contra lo que la opción terminó pagando al vencimiento. Si el mercado pide más de lo que el modelo espera que pague, la opción está cara. Detalle en [docs/planteo.md](docs/planteo.md)
+Un modelo que estima cuánto vale cada opción sobre acciones de Estados Unidos.
 
-Estado, datos descargados y documentados (124 millones de cotizaciones de 2348 acciones, 2019 a 2026), planteo definido y EDA terminado ([docs/eda.md](docs/eda.md)). Partición, features, evaluación y baselines listos ([reports/modelos/baseline.md](reports/modelos/baseline.md)). Selección de modelos terminada ([reports/modelos/integrador.md](reports/modelos/integrador.md)), modelo final entrenado y evaluado una vez en test ([reports/modelos/test.md](reports/modelos/test.md))
+El modelo predice cuánto se va a mover la acción hasta el vencimiento. Black-Scholes pasa esa volatilidad a un precio.
 
-## Datos
+Se compara con tres rivales.
 
-- **Cadenas de opciones.** Base pública [post-no-preference/options](https://www.dolthub.com/repositories/post-no-preference/options) en DoltHub. 2355 acciones de EE.UU. desde febrero de 2019, con bid, ask, volatilidad implícita y griegas por contrato, y una tabla de volatilidad histórica e implícita por acción. Se actualiza a diario
-- **Precios de las acciones, dividendos y splits.** Yahoo Finance con `yfinance`
-- **Tasas y volatilidad de mercado.** FRED, tasas del Tesoro de 1 mes a 1 año, VIX y VIX a 3 meses
+- Black-Scholes con la volatilidad histórica
+- Black-Scholes con la volatilidad implícita del día anterior
+- El precio de mercado
 
-Detalle, números y problemas conocidos en [docs/datos.md](docs/datos.md)
+El juez es lo que la opción pagó de verdad al vencer.
 
-## Cómo reproducir
+## Resultado en test
 
-```
-python -m venv .venv
-.venv/Scripts/python -m pip install -r requirements.txt
-.venv/Scripts/python scripts/clone_data.py              # baja dolt y clona la base (3.8 GB)
-.venv/Scripts/python scripts/export_data.py             # pasa la base a parquet
-.venv/Scripts/python scripts/download_external.py fred prices info
-.venv/Scripts/python scripts/build_panel.py            # spot, pago al vencimiento y rivales por contrato
-.venv/Scripts/python scripts/build_features.py         # universo de modelado con features ex ante
-.venv/Scripts/python scripts/baseline.py folds         # rivales y baselines en los folds walk forward
-```
+El test va de julio de 2025 a noviembre de 2026 y se miró una sola vez.
 
-Modelo final (configuración en `config/modelo_final.json`, código en `src/opciones/modelo_final.py`)
+| Rival | Menos error que el rival |
+|---|---|
+| Black-Scholes con histórica | 1.83% |
+| Black-Scholes con implícita de ayer | 0.70% |
+| Precio de mercado | 0.47% |
+| Mercado en opciones líquidas | empate |
 
-```
-set OMP_NUM_THREADS=14
-.venv/Scripts/python scripts/train_final.py            # entrena con todo el train anterior al test y guarda en artifacts/modelo_final
-.venv/Scripts/python scripts/predict.py                # aplica el modelo al test, artifacts/predicciones_test.parquet
-.venv/Scripts/python scripts/evaluar_test.py           # evaluación única en test, reports/modelos/test.md y test_*.csv
-.venv/Scripts/python scripts/verificar_final.py --fold f7   # el mismo código entrenado en un fold reproduce la validación
-```
+## Cómo correrlo
 
-Nada de `data/` ni `tools/` se versiona
+Hace falta Python 3.12 en Windows.
 
-## Estructura
+**1. Instalar**
 
-```
-src/opciones/   data (único acceso a archivos), targets (spot, tasas, pago), features, features_extra, colas (capa de precio),
-                modelo_final (ensamble final), evaluation, pricing (Black-Scholes e IV), metrics, leakage, stats (tests pareados),
-                tracking (runs y decisiones)
-scripts/        pipeline de datos, panel, auditoría de leakage y control de estilo
-scripts/eda/    análisis exploratorio (calidad, vars, target, senal)
-reports/eda/    reportes del EDA, figuras en reports/figures/eda/ y reports/figures/presentacion/
-reports/modelos/ baseline, selección de modelos (integrador.md) y evaluación en test (test.md)
-tests/          tests de cada módulo
-docs/           planteo, datos, EDA y decisiones
-runs/           un json por corrida y un índice
-```
+    python -m venv .venv
+    .venv\Scripts\python -m pip install -r requirements.txt
 
-## Reglas del repo
+**2. Bajar y preparar los datos.** Los pasos están en [docs/datos.md](docs/datos.md). Llevan varias horas y ocupan 17 GB.
 
-- Cada commit pasa por un hook que revisa estilo, corre la auditoría de leakage y los tests
-- Cada decisión queda en `docs/decisiones.md` con su test estadístico y el commit
-- Cada corrida queda en `runs/` con tiempos, parámetros, datos y métricas
-- La auditoría rechaza como feature cualquier dato de la cotización del mismo día (bid, ask, IV, griegas). Los valores de una fecha anterior llevan sufijo `_prev` o `_lagN`
-- La auditoría revisa las features del baseline (`config/features.json`) y las 45 del modelo final (`config/modelo_final.json`)
-- Las cifras de prima y estrategia del EDA están recalculadas sin el período de test en [reports/eda/senal.md](reports/eda/senal.md), sección Sin el período de test
+**3. Entrenar el modelo final.** Lo guarda en la carpeta artifacts/modelo_final.
+
+    set OMP_NUM_THREADS=14
+    .venv\Scripts\python scripts\train_final.py
+
+El modelo ya entrenado está en el repo. Este paso solo hace falta para replicarlo.
+
+**4. Aplicarlo al test.** Escribe artifacts/predicciones_test.parquet.
+
+    .venv\Scripts\python scripts\predict.py
+
+**5. Opcional**
+
+    .venv\Scripts\python scripts\evaluar_test.py
+    .venv\Scripts\python scripts\verificar_final.py --fold f7
+
+El primero compara las predicciones con los rivales. El segundo comprueba que el entrenamiento da siempre el mismo resultado.
+
+Con OMP_NUM_THREADS=14 el resultado es idéntico en cada corrida.
+
+## Qué hay en cada carpeta
+
+| Carpeta | Contenido |
+|---|---|
+| scripts | Bajar datos, armar las features, entrenar, predecir y evaluar |
+| src/opciones | El código que usan los scripts |
+| config | Las 45 features y los parámetros del modelo final, y la partición |
+| artifacts/modelo_final | El modelo entrenado |
+| tests | Tests de cada módulo |
+| docs | Cómo conseguir los datos |
